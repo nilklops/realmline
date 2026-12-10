@@ -9,8 +9,13 @@ browser predicts exactly what the server computes.
 This repository holds the **war game only**: the battle-room lobby, the match server, the bots, the client,
 14 battlefields, the practice range and the tutorial stage, and the tools that generate the maps.
 
-<!-- Screenshots: add images under docs/images/ and link them here. -->
-_Screenshots: coming soon._
+<p align="center"><img src="docs/images/title.jpg" alt="Realmline title screen" width="100%"></p>
+
+| | |
+|---|---|
+| ![100 v 100 war](docs/images/war-100v100.jpg) | ![Two armies clash in the central field](docs/images/clash.jpg) |
+| ![A high bridge over the rift](docs/images/high-bridge.jpg) | ![An army marching over a bridge](docs/images/march.jpg) |
+| ![Main menu](docs/images/menu.jpg) | ![Preparation: pick a class and skills](docs/images/prep.jpg) |
 
 ## Requirements
 
@@ -68,7 +73,7 @@ files in [deploy/](deploy/).
 
 ## Licences
 
-- **Code**: MIT, see [LICENSE](LICENSE).
+- **Code**: MIT, see [LICENSE](LICENSE). [LICENSING.md](LICENSING.md) lists what each licence covers.
 - **Images, maps and animation data**: CC BY 4.0, see [LICENSE-ASSETS](LICENSE-ASSETS) for the paths it
   covers.
 - **Fonts** (`client/public/fonts`): SIL Open Font License 1.1, see

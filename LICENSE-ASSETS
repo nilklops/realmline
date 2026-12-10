@@ -17,6 +17,7 @@ Covered paths:
                               (height, mask and ground images, props, spots,
                               previews and every other file in them)
   - client/src/anim/baked/    baked character animation data
+  - docs/images/            screenshots used in the README
 
 Attribution: "Realmline assets by Nilklops, CC BY 4.0", with a link to the
 licence and an indication of any changes you made.
