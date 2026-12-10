@@ -1,0 +1,21 @@
+{
+  "batch": "b6-items",
+  "family": "items",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "bread", "group": "items", "accent": "warm orange", "shape": "round crusty loaf", "done": true },
+    { "id": "meal", "group": "items", "accent": "amber", "shape": "cloth-wrapped ration bundle", "done": true },
+    { "id": "regen", "group": "items", "accent": "bright red", "shape": "round-bellied potion flask", "done": true },
+    { "id": "high_regen", "group": "items", "accent": "deep crimson", "shape": "tall ornate bottle with a gold stopper", "done": true },
+    { "id": "pw_potion", "group": "items", "accent": "bright blue", "shape": "small square vial", "done": true },
+    { "id": "high_pw", "group": "items", "accent": "deep sapphire blue", "shape": "crystal decanter with a star stopper", "done": true },
+    { "id": "artisan_tools", "group": "items", "accent": "burnished bronze", "shape": "hammer and tongs crossed over a small anvil",
+      "subject": "a small craftsman's set: a short forging hammer and a pair of long tongs crossed over a compact dark iron anvil, the hammer head inlaid with a pale carved stone band and a tiny teal-glowing inlay, burnished bronze fittings and worn leather grips, small bronze and iron cube sparks" },
+    { "id": "crown_charm", "group": "items", "accent": "teal", "shape": "round stone amulet on a cord",
+      "subject": "a round flat amulet of pale carved limestone hanging on a braided cord, carved with a small stepped crown sigil whose grooves glow soft teal, a thin hammered gold rim, a few small pale stone cube chips, matte stone, calm still object" },
+    { "id": "ember_incense", "group": "items", "accent": "pale smoke lilac", "shape": "small lidded censer with rising smoke",
+      "subject": "a small round bronze incense censer with a pierced domed lid standing on three short legs, a thick ribbon of pale lilac-grey smoke rising and curling into a loop above it, faint warm glow through the lid holes, tiny pale smoke cubes drifting, no flames" },
+    { "id": "revive_lamp", "group": "items", "accent": "white-gold", "shape": "small hand lantern with a bright flame",
+      "subject": "a small hand-held paper and wood lantern with a carved wooden top handle, its paper panels glowing white-gold from one bright calm flame inside, a soft radiant halo around it, tiny white-gold light cubes rising like sparks of life" }
+  ]
+}

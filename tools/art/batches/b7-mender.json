@@ -1,0 +1,20 @@
+{
+  "batch": "b7-mender",
+  "family": "cosmetics",
+  "note": "The healer style (祈り手, 2026-12-09): its weapon look's icon in neutral steel like the other w_<style> icons (tints show as a swatch). First drawn with PIL; repainted with the image model to match the set.",
+  "items": [
+    {
+      "id": "w_mender",
+      "group": "weapon",
+      "name": "祈り手の武器",
+      "accent": "polished pewter",
+      "shape": "staff topped with a ring holding a disc",
+      "subject": "a tall pale wooden staff standing upright, topped with a plain polished silver ring holding a round flat silver disc in its centre, a silver socket at the top of the shaft, plain uncoloured neutral wood and steel, no coloured glow, small silver cube flakes"
+    }
+  ],
+  "anchor": "ART/cosmetics/src/w_frostbinder.png",
+  "refs": [
+    "ART/cosmetics/src/w_stormcaller.png",
+    "ART/cosmetics/src/w_pyromancer.png"
+  ]
+}

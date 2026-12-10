@@ -1,0 +1,29 @@
+{
+  "batch": "b7-mender-skills",
+  "family": "skills",
+  "anchor": "ART/skills/src/wind_cut.png",
+  "refs": ["ART/skills/src/slowing_ring.png", "ART/skills/src/frost_wave.png", "ART/skills/src/static_bind.png"],
+  "note": "The healer style (祈り手, 2026-12-09): its skills repainted with the image model to match the set (the first PIL drawings looked flat), and the two skills of its crafted weapon 香炉の錫杖 (censer_staff). Healer light: sun gold and leaf green, each skill its own accent.",
+  "items": [
+    { "id": "basic_staff", "group": "mender", "accent": "pale ash white", "shape": "short ash staff swung in a quick arc",
+      "subject": "a short pale ash-wood staff with a small gold ring at its tip swung diagonally from lower left to upper right, a bright pale-white crescent motion streak following the swing, small pale wood-chip cubes flying" },
+    { "id": "light_bolt", "group": "mender", "accent": "sun gold", "shape": "round orb of light flying with a short trail",
+      "subject": "a single round glowing orb of warm sun-gold light flying toward the upper right, a short tapering golden trail behind it, small bright gold cube motes shedding from the trail" },
+    { "id": "mend", "group": "mender", "accent": "leaf green", "shape": "thick plus-shaped cross of light with leaves",
+      "subject": "a thick upright plus-shaped cross of soft glowing leaf-green light built from chunky luminous blocks, two small fresh green leaves sprouting from its centre, small green and white cube motes rising gently around it" },
+    { "id": "spring", "group": "mender", "accent": "spring teal", "shape": "round pool of glowing water with rising light columns",
+      "subject": "a round shallow pool of glowing spring-teal water on mossy stone seen from slightly above, three soft columns of light rising from its surface, small teal water-drop cubes floating upward" },
+    { "id": "aegis", "group": "mender", "accent": "pale gold", "shape": "hexagonal ward of translucent golden panes",
+      "subject": "an upright hexagonal ward built of six translucent pale-gold glass-like panes of light around a bright core, faint honeycomb lines across its face, small pale-gold cube shards orbiting its edge" },
+    { "id": "purify", "group": "mender", "accent": "clear water blue", "shape": "single large falling water droplet inside a thin ring",
+      "subject": "one large clear water-blue droplet falling straight down, crystal-clear and gleaming, inside a thin bright ring of light, dark violet smoke cubes being dispelled and fading away around it" },
+    { "id": "tailwind", "group": "mender", "accent": "fresh mint", "shape": "three swept wind chevrons with leaves",
+      "subject": "three bold swept chevrons of fresh mint-green wind pointing to the right, layered one behind another, long curling wind streaks and a few small leaves carried along, small mint cube motes" },
+    { "id": "light_ring", "group": "mender", "accent": "radiant white", "shape": "expanding flat ring of light bursting outward",
+      "subject": "a wide flat ring of radiant white-gold light expanding outward over dark ground, seen from slightly above, a bright burst at its centre, chunky pale stone cubes blown outward by the ring" },
+    { "id": "incense_mend", "group": "mender", "accent": "lavender", "shape": "hanging censer on a chain pouring curling smoke",
+      "subject": "a round pierced bronze censer hanging from a short chain at the top, glowing softly inside, thick curling ribbons of lavender healing smoke pouring out and drifting down into spirals, small lavender cube motes in the smoke" },
+    { "id": "ember_censer", "group": "mender", "accent": "ember orange", "shape": "tipped bowl spilling a shower of embers onto a burning ring",
+      "subject": "a small tipped bronze bowl spilling a shower of glowing ember-orange coals downward onto a ring of low flames on dark ground, chunky ember cubes bouncing and smouldering" }
+  ]
+}

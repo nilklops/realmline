@@ -1,0 +1,19 @@
+{
+  "batch": "b3-items",
+  "family": "items",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "bread", "group": "items", "accent": "warm orange", "shape": "round crusty loaf",
+      "subject": "a round crusty loaf of bread with a warm-orange glow of fresh heat, a few crumb cubes" },
+    { "id": "meal", "group": "items", "accent": "amber", "shape": "cloth-wrapped ration bundle",
+      "subject": "a cloth-wrapped ration bundle tied with twine, a strip of dried meat and a wedge of cheese peeking out, amber warm light, small crumb cubes" },
+    { "id": "regen", "group": "items", "accent": "bright red", "shape": "round-bellied potion flask",
+      "subject": "a round-bellied glass potion flask with a cork, filled with glowing bright-red liquid, small red cube bubbles rising" },
+    { "id": "high_regen", "group": "items", "accent": "deep crimson", "shape": "tall ornate bottle with a gold stopper",
+      "subject": "a tall ornate faceted glass bottle with a gold stopper and gold filigree, filled with glowing deep-crimson liquid, small crimson cube sparkles" },
+    { "id": "pw_potion", "group": "items", "accent": "bright blue", "shape": "small square vial",
+      "subject": "a small square glass vial with a cork, filled with glowing bright-blue liquid, small blue cube bubbles rising" },
+    { "id": "high_pw", "group": "items", "accent": "deep sapphire blue", "shape": "crystal decanter with a star stopper",
+      "subject": "an ornate crystal decanter with a star-shaped silver stopper, filled with swirling deep-sapphire-blue liquid, small blue cube sparkles" }
+  ]
+}

@@ -1,0 +1,595 @@
+{
+  "actions": {
+    "build": [
+      64,
+      128
+    ],
+    "kill": [
+      64,
+      128
+    ],
+    "mine": [
+      64,
+      128
+    ],
+    "summon": [
+      64,
+      128
+    ]
+  },
+  "buildings": {
+    "frontier_tower": [
+      64,
+      128
+    ],
+    "guard_tower": [
+      64,
+      128
+    ],
+    "jammer": [
+      64,
+      128
+    ],
+    "scaffold": [
+      64,
+      128
+    ],
+    "siege_foundry": [
+      64,
+      128
+    ],
+    "territory_tower": [
+      64,
+      128
+    ],
+    "wall": [
+      64,
+      128
+    ],
+    "spirit_gate": [
+      64,
+      128
+    ]
+  },
+  "items": {
+    "bread": [
+      64,
+      128
+    ],
+    "high_pw": [
+      64,
+      128
+    ],
+    "high_regen": [
+      64,
+      128
+    ],
+    "meal": [
+      64,
+      128
+    ],
+    "pw_potion": [
+      64,
+      128
+    ],
+    "regen": [
+      64,
+      128
+    ]
+  },
+  "skills": {
+    "aegis": [
+      64,
+      128
+    ],
+    "ambush": [
+      64,
+      128
+    ],
+    "arm_cut": [
+      64,
+      128
+    ],
+    "armor_cut": [
+      64,
+      128
+    ],
+    "arrow_arc": [
+      64,
+      128
+    ],
+    "arrow_rain": [
+      64,
+      128
+    ],
+    "axe_strike": [
+      64,
+      128
+    ],
+    "basic_bow": [
+      64,
+      128
+    ],
+    "basic_magic": [
+      64,
+      128
+    ],
+    "basic_melee": [
+      64,
+      128
+    ],
+    "basic_staff": [
+      64,
+      128
+    ],
+    "blind_cloud": [
+      64,
+      128
+    ],
+    "brittle_ice": [
+      64,
+      128
+    ],
+    "charged_arrow": [
+      64,
+      128
+    ],
+    "ember_censer": [
+      64,
+      128
+    ],
+    "fire_arrow": [
+      64,
+      128
+    ],
+    "fire_bolt": [
+      64,
+      128
+    ],
+    "fire_burst": [
+      64,
+      128
+    ],
+    "fire_lance": [
+      64,
+      128
+    ],
+    "fire_ring": [
+      64,
+      128
+    ],
+    "flame_charge": [
+      64,
+      128
+    ],
+    "flame_slash": [
+      64,
+      128
+    ],
+    "focus": [
+      64,
+      128
+    ],
+    "frost_bash": [
+      64,
+      128
+    ],
+    "frost_wave": [
+      64,
+      128
+    ],
+    "frostfire_bolt": [
+      64,
+      128
+    ],
+    "frostfire_cage": [
+      64,
+      128
+    ],
+    "gale_burst": [
+      64,
+      128
+    ],
+    "guard_stance": [
+      64,
+      128
+    ],
+    "heavy_cleave": [
+      64,
+      128
+    ],
+    "hide": [
+      64,
+      128
+    ],
+    "ice_bolt": [
+      64,
+      128
+    ],
+    "ice_field": [
+      64,
+      128
+    ],
+    "ice_hail": [
+      64,
+      128
+    ],
+    "ice_spear": [
+      64,
+      128
+    ],
+    "incense_mend": [
+      64,
+      128
+    ],
+    "inferno": [
+      64,
+      128
+    ],
+    "leap_strike": [
+      64,
+      128
+    ],
+    "leg_cut": [
+      64,
+      128
+    ],
+    "light_bolt": [
+      64,
+      128
+    ],
+    "light_ring": [
+      64,
+      128
+    ],
+    "lightning": [
+      64,
+      128
+    ],
+    "lightning_line": [
+      64,
+      128
+    ],
+    "longshot": [
+      64,
+      128
+    ],
+    "mend": [
+      64,
+      128
+    ],
+    "piercing_arrow": [
+      64,
+      128
+    ],
+    "poison_arrow": [
+      64,
+      128
+    ],
+    "poison_cloud": [
+      64,
+      128
+    ],
+    "power_cut": [
+      64,
+      128
+    ],
+    "purify": [
+      64,
+      128
+    ],
+    "quake": [
+      64,
+      128
+    ],
+    "repel": [
+      64,
+      128
+    ],
+    "resolve": [
+      64,
+      128
+    ],
+    "retreat_arrow": [
+      64,
+      128
+    ],
+    "searing_edge": [
+      64,
+      128
+    ],
+    "shield_charge": [
+      64,
+      128
+    ],
+    "shield_strike": [
+      64,
+      128
+    ],
+    "shock_line": [
+      64,
+      128
+    ],
+    "slow_arrow": [
+      64,
+      128
+    ],
+    "slowing_ring": [
+      64,
+      128
+    ],
+    "spring": [
+      64,
+      128
+    ],
+    "static_bind": [
+      64,
+      128
+    ],
+    "storm": [
+      64,
+      128
+    ],
+    "tailwind": [
+      64,
+      128
+    ],
+    "thunder_arrow": [
+      64,
+      128
+    ],
+    "thunder_bind": [
+      64,
+      128
+    ],
+    "thunder_push": [
+      64,
+      128
+    ],
+    "thunder_strike": [
+      64,
+      128
+    ],
+    "thunderice_bolt": [
+      64,
+      128
+    ],
+    "triple_cleave": [
+      64,
+      128
+    ],
+    "venom_blade": [
+      64,
+      128
+    ],
+    "venom_dash": [
+      64,
+      128
+    ],
+    "venom_mist": [
+      64,
+      128
+    ],
+    "war_fury": [
+      64,
+      128
+    ],
+    "whirlwind": [
+      64,
+      128
+    ],
+    "wind_blast": [
+      64,
+      128
+    ],
+    "wind_cut": [
+      64,
+      128
+    ]
+  },
+  "statuses": {
+    "aegis": [
+      64,
+      128
+    ],
+    "brace": [
+      64,
+      128
+    ],
+    "burn": [
+      64,
+      128
+    ],
+    "chill": [
+      64,
+      128
+    ],
+    "disarm": [
+      64,
+      128
+    ],
+    "haste": [
+      64,
+      128
+    ],
+    "knockdown": [
+      64,
+      128
+    ],
+    "mark": [
+      64,
+      128
+    ],
+    "poise": [
+      64,
+      128
+    ],
+    "poison": [
+      64,
+      128
+    ],
+    "rally": [
+      64,
+      128
+    ],
+    "slow": [
+      64,
+      128
+    ],
+    "snare": [
+      64,
+      128
+    ],
+    "static": [
+      64,
+      128
+    ],
+    "stealth": [
+      64,
+      128
+    ],
+    "stun": [
+      64,
+      128
+    ],
+    "summon_resist": [
+      64,
+      128
+    ]
+  },
+  "styles": {
+    "arcanist": [
+      64,
+      128,
+      256
+    ],
+    "duelist": [
+      64,
+      128,
+      256
+    ],
+    "frostbinder": [
+      64,
+      128,
+      256
+    ],
+    "greatblade": [
+      64,
+      128,
+      256
+    ],
+    "guardian": [
+      64,
+      128,
+      256
+    ],
+    "gunner": [
+      64,
+      128,
+      256
+    ],
+    "infiltrator": [
+      64,
+      128,
+      256
+    ],
+    "mender": [
+      64,
+      128,
+      256
+    ],
+    "pyromancer": [
+      64,
+      128,
+      256
+    ],
+    "ranger": [
+      64,
+      128,
+      256
+    ],
+    "siegebreaker": [
+      64,
+      128,
+      256
+    ],
+    "stormcaller": [
+      64,
+      128,
+      256
+    ],
+    "vanguard": [
+      64,
+      128,
+      256
+    ]
+  },
+  "summon_skills": {
+    "cannon": [
+      64,
+      128
+    ],
+    "dark_aura": [
+      64,
+      128
+    ],
+    "ice_chain": [
+      64,
+      128
+    ],
+    "lance_jab": [
+      64,
+      128
+    ],
+    "lance_thrust": [
+      64,
+      128
+    ],
+    "resist": [
+      64,
+      128
+    ],
+    "sickle": [
+      64,
+      128
+    ],
+    "stomp": [
+      64,
+      128
+    ]
+  },
+  "summons": {
+    "breach_beast": [
+      64,
+      128
+    ],
+    "cavalier": [
+      64,
+      128
+    ],
+    "siege_beast": [
+      64,
+      128
+    ],
+    "sky_drake": [
+      64,
+      128
+    ],
+    "transport": [
+      64,
+      128
+    ],
+    "war_spirit": [
+      64,
+      128
+    ],
+    "ward_eye": [
+      64,
+      128
+    ],
+    "ward_spirit": [
+      64,
+      128
+    ]
+  }
+}

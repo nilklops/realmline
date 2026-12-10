@@ -1,0 +1,72 @@
+{
+  "batch": "b6-materials",
+  "family": "materials",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    {
+      "id": "iron_scrap",
+      "group": "materials",
+      "accent": "rust brown",
+      "shape": "jagged bent chunk of scrap iron",
+      "done": true
+    },
+    {
+      "id": "mana_stone",
+      "group": "materials",
+      "accent": "deep mana blue",
+      "shape": "faceted pointed gemstone",
+      "done": true
+    },
+    {
+      "id": "fire_core",
+      "group": "materials",
+      "accent": "fire orange",
+      "shape": "glowing cube with a flame swirling inside",
+      "done": true
+    },
+    {
+      "id": "ice_core",
+      "group": "materials",
+      "accent": "ice blue",
+      "shape": "glowing cube crusted with frost spikes",
+      "done": true
+    },
+    {
+      "id": "thunder_core",
+      "group": "materials",
+      "accent": "thunder yellow",
+      "shape": "glowing cube crackling with lightning arcs",
+      "done": true
+    },
+    {
+      "id": "poison_core",
+      "group": "materials",
+      "accent": "poison violet",
+      "shape": "glowing cube oozing heavy droplets",
+      "done": true
+    },
+    {
+      "id": "warden_shard",
+      "group": "materials",
+      "accent": "teal glow in gold-rimmed socket",
+      "shape": "curved crown-rim arc of carved stone",
+      "subject": "a single large curved arc-shaped shard broken from the rim of an ancient stone crown, pale weathered limestone with a carved battlement-like crenellated top edge, an inlaid band of hammered gold running along it and one small round teal-glowing inlay set in the middle, rough broken ends at both sides, small pale stone cube chips drifting, matte carved stone, not a gem",
+      "note": "owner-picked candidate b (2026-12-04)"
+    },
+    {
+      "id": "lamp_ember",
+      "group": "materials",
+      "accent": "soft candle-gold",
+      "shape": "teardrop flame on a curled wick in a small dish",
+      "subject": "a single small ancient bronze oil-lamp dish, shallow and cracked, with a curled blackened wick holding one calm teardrop-shaped candle flame of soft candle-gold and pale amber with a white-hot core, a faint warm halo, tiny golden ember cubes drifting, the flame is a gentle teardrop, not a cube, not a blaze",
+      "note": "owner-picked candidate b (2026-12-04)"
+    },
+    {
+      "id": "shrine_moss",
+      "group": "materials",
+      "accent": "moss green",
+      "shape": "rounded river stone cushioned in moss",
+      "subject": "a single rounded grey shrine stone, smooth like a river stone, half covered in a thick cushion of bright moss green moss with tiny fronds, one small carved rune on its bare side, a few small moss-green and grey stone cubes falling off, matte stone, calm still object, no glow"
+    }
+  ]
+}

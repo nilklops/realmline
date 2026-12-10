@@ -1,0 +1,11 @@
+{
+  "batch": "b7-mender-weapon",
+  "family": "weapons",
+  "anchor": "ART/weapons/src/storm_staff.png",
+  "refs": ["ART/weapons/src/frostfire_staff.png", "ART/weapons/src/thunderfrost_staff.png"],
+  "note": "The healer's crafted weapon 香炉の錫杖 (censer_staff, fire and poison cores: embers and healing herbs).",
+  "items": [
+    { "id": "censer_staff", "group": "weapons", "accent": "ember orange and herb green", "shape": "crook staff with a censer hanging from its hook",
+      "subject": "a tall pale wooden staff standing diagonally, its head a curled bronze crook with a round pierced bronze censer hanging from it on a short chain, glowing ember-orange coals inside the censer and soft herb-green smoke curling out of it, small ember and green cube motes, the weapon shown alone with nothing holding it" }
+  ]
+}

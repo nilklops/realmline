@@ -1,0 +1,20 @@
+{
+  "batch": "b2-stormcaller",
+  "family": "skills",
+  "anchor": "ART/skills/src/wind_cut.png",
+  "items": [
+    { "id": "basic_magic", "group": "stormcaller", "accent": "arcane cyan", "shape": "glowing orb with a short tail", "done": true },
+    { "id": "focus", "group": "stormcaller", "accent": "white-gold", "shape": "floating faceted crystal inside converging rings", "done": true },
+
+    { "id": "lightning", "group": "stormcaller", "accent": "electric yellow", "shape": "vertical forked bolt striking down from a cloud",
+      "subject": "a single thick forked lightning bolt striking straight down from a dark cloud at the top into the ground at the bottom, a bright burst where it hits, chunky stone cubes blown up" },
+    { "id": "lightning_line", "group": "stormcaller", "accent": "violet-white", "shape": "horizontal crackling beam across the canvas",
+      "subject": "a straight horizontal beam of crackling violet-white lightning shooting from left to right across the whole canvas, thin branching arcs around it, small violet cube sparks" },
+    { "id": "thunder_push", "group": "stormcaller", "accent": "storm blue", "shape": "spherical thunder blast with outward shock rings",
+      "subject": "a spherical blast of thunder exploding outward from the centre, two thick shock rings of storm-blue force expanding away from it, chunky stone cubes hurled outward" },
+    { "id": "storm", "group": "stormcaller", "accent": "stormy teal-grey", "shape": "spiralling thundercloud vortex seen from below",
+      "subject": "a huge swirling storm vortex of dark clouds seen from below, spiralling into a pitch-black eye at the centre, its spiral arms lit bright teal from inside, three bold white lightning forks striking out of the spiral, teal-grey cube raindrops" },
+    { "id": "static_bind", "group": "stormcaller", "accent": "acid green", "shape": "chain of linked electric loops wrapped into a knot",
+      "subject": "a heavy iron chain wrapped into a tight knot, crackling acid-green static electricity arcing between every link, small acid-green cube sparks" }
+  ]
+}

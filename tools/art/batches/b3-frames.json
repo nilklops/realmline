@@ -1,0 +1,18 @@
+{
+  "batch": "b3-frames",
+  "family": "frames",
+  "kind": "frame",
+  "anchor": "ART/spike/panel_frame.png",
+  "items": [
+    { "id": "button", "group": "frames", "size": 96, "slice": 15, "border": 7,
+      "subject": "a raised button frame: the same bronze/gold voxel bevel as the reference, lit like a raised block (top and left edges bright polished gold, bottom and right edges in deep bronze shadow), small two-step corner caps with one tiny square stud each" },
+    { "id": "button_pressed", "group": "frames", "size": 96, "slice": 15, "border": 7,
+      "subject": "the same button frame pressed in: lighting inverted so it reads as sunk (top and left edges in deep bronze shadow, bottom and right edges lit gold), slightly darker overall, the same small two-step corner caps with one tiny square stud each" },
+    { "id": "tab", "group": "frames", "size": 96, "slice": 15, "border": 7,
+      "subject": "an inactive tab frame: a plain dull bronze bevel with very little gold, muted and slightly darker than the reference, simple one-step square corners without studs" },
+    { "id": "tab_on", "group": "frames", "size": 96, "slice": 15, "border": 7,
+      "subject": "the active tab frame: the same simple one-step square corners without studs, but a bright polished gold bevel with a warm glowing highlight line along the whole top edge" },
+    { "id": "tooltip", "group": "frames", "size": 64, "slice": 10, "border": 10,
+      "subject": "a quiet tooltip frame: a dark-iron and bronze bevel band, thicker than usual at about one sixth of the canvas wide so it stays solid when shrunk to 64 pixels, small one-step square corners, no studs, understated colours" }
+  ]
+}

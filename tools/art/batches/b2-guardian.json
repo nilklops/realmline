@@ -1,0 +1,23 @@
+{
+  "batch": "b2-guardian",
+  "family": "skills",
+  "anchor": "ART/skills/src/wind_cut.png",
+  "items": [
+    { "id": "basic_melee", "group": "guardian", "accent": "pale steel silver", "shape": "single diagonal slash streak", "done": true },
+    { "id": "resolve", "group": "guardian", "accent": "flame orange", "shape": "visored helmet", "done": true },
+    { "id": "wind_cut", "group": "guardian", "accent": "teal", "shape": "flying crescent blade of wind", "done": true },
+    { "id": "shock_line", "group": "guardian", "accent": "electric yellow", "shape": "straight ground fissure running toward the viewer", "done": true },
+    { "id": "repel", "group": "guardian", "accent": "emerald green", "shape": "wide half-circle sweep bursting outward", "done": true },
+
+    { "id": "shield_strike", "group": "guardian", "accent": "sunburst amber", "shape": "round shield face-on with a starburst impact flash",
+      "subject": "a heavy round iron shield seen face-on, slamming forward into the viewer with a bright starburst impact flash bursting from its rim, chunky amber cube sparks flying outward" },
+    { "id": "guard_stance", "group": "guardian", "accent": "sky blue", "shape": "tall tower shield planted upright under a glowing dome",
+      "subject": "a tall rectangular tower shield planted upright in the ground, wrapped in a translucent sky-blue protective dome of light, small sky-blue cube motes drifting along the dome" },
+    { "id": "searing_edge", "group": "guardian", "accent": "molten red", "shape": "straight sword blade glowing red-hot along its edge",
+      "subject": "a straight broad sword blade pointing diagonally upward, its cutting edge glowing molten red-hot with thin flames running along it, small molten red cube embers peeling off" },
+    { "id": "shield_charge", "group": "guardian", "accent": "steel blue", "shape": "shield in side view rushing forward with speed streaks",
+      "subject": "a kite shield seen from the side rushing hard to the right, long horizontal steel-blue speed streaks and a dust cloud trailing behind it, grey stone cubes kicked up" },
+    { "id": "quake", "group": "guardian", "accent": "earthen ochre", "shape": "armoured boot stomping concentric ground rings",
+      "subject": "a heavy armoured iron boot stomping down on stone ground, concentric shockwave rings and radial cracks spreading out from under its sole, chunky ochre earth cubes jumping up" }
+  ]
+}

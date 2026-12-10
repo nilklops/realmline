@@ -1,0 +1,30 @@
+# Example systemd unit for the battle-room lobby (docs/deploy/rooms-tunnel.md).
+# Install a release under /opt/ryoiki/current (bin/rooms, bin/server,
+# client/dist, data, maps) and run it as an unprivileged "ryoiki" user.
+# The ticket key is created on first start (mode 0600) and must stay private.
+[Unit]
+Description=Realmline battle rooms
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ryoiki
+Group=ryoiki
+WorkingDirectory=/opt/ryoiki/current
+ExecStart=/opt/ryoiki/current/bin/rooms -http 127.0.0.1:8300 -addr 127.0.0.1:4700 \
+  -match-ports 8310-8329 -match-udp 4710-4729 \
+  -ticket-key /var/lib/ryoiki/rooms-ticket.key \
+  -wt-public-host play1.example.jp \
+  -cert-file /var/lib/ryoiki/tls/play.crt -key-file /var/lib/ryoiki/tls/play.key \
+  -war-transport both -transport ws
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/ryoiki
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,39 @@
+{
+  "batch": "b1-skills",
+  "family": "skills",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "resolve", "group": "vanguard", "accent": "flame orange", "shape": "visored helmet", "done": true },
+    { "id": "axe_strike", "group": "vanguard", "accent": "flame orange", "shape": "single axe head", "done": true },
+    { "id": "leap_strike", "group": "vanguard", "accent": "flame orange", "shape": "leaping arc", "done": true },
+    { "id": "heavy_cleave", "group": "vanguard", "accent": "blood red", "shape": "double-bitted axe planted down", "done": true },
+    { "id": "whirlwind", "group": "vanguard", "accent": "ice blue", "shape": "spinning ring", "done": true },
+    { "id": "triple_cleave", "group": "vanguard", "accent": "blood red", "shape": "triple spiral", "done": true },
+
+    { "id": "basic_melee", "group": "vanguard", "accent": "pale steel silver", "shape": "single diagonal slash streak",
+      "subject": "one bold diagonal slash streak of bright steel light cutting across the canvas from upper right to lower left, a few chunky steel-grey cube sparks flying off its edge" },
+    { "id": "wind_cut", "group": "vanguard", "accent": "teal", "shape": "flying crescent blade of wind",
+      "subject": "a large flying crescent blade made of swirling wind, thin curling air streaks trailing behind it, small teal cube fragments scattered in its wake" },
+    { "id": "shock_line", "group": "vanguard", "accent": "electric yellow", "shape": "straight ground fissure running toward the viewer",
+      "subject": "a straight shockwave fissure ripping through cracked grey stone ground in a single line from the far distance toward the viewer, the crack filled with crackling electric-yellow lightning (yellow, not orange, no lava, no fire), grey stone cubes thrown up along the line" },
+    { "id": "repel", "group": "vanguard", "accent": "emerald green", "shape": "wide half-circle sweep bursting outward",
+      "subject": "a wide horizontal half-circle sweeping arc of force that blasts a ring of chunky stone cubes outward away from its centre, like a heavy shove" },
+    { "id": "war_fury", "group": "vanguard", "accent": "violet", "shape": "clenched armoured gauntlet raised upward",
+      "subject": "a clenched armoured war gauntlet raised upward, surging violet aura flaring around the knuckles, small violet cube embers rising" },
+
+    { "id": "basic_magic", "group": "pyromancer", "accent": "arcane cyan", "shape": "glowing orb with a short tail",
+      "subject": "a single glowing orb of pure cyan-blue arcane energy (no fire, no orange) flying forward with a short soft cyan tail, tiny cyan cube motes around it" },
+    { "id": "focus", "group": "pyromancer", "accent": "white-gold", "shape": "floating faceted crystal inside converging rings",
+      "subject": "a floating faceted mana crystal with concentric rings of light converging into it, gathered power, small white-gold cube motes drifting inward" },
+    { "id": "fire_bolt", "group": "pyromancer", "accent": "orange", "shape": "comet fireball flying diagonally",
+      "subject": "a round fireball shaped like a comet flying diagonally toward the upper right with a long flame tail, chunky orange ember cubes shedding off" },
+    { "id": "fire_lance", "group": "pyromancer", "accent": "bright yellow", "shape": "long straight spear of flame",
+      "subject": "a long straight spear of white-hot flame pointing diagonally upward, sharp spearhead tip, tight flame trail, small yellow cube embers" },
+    { "id": "fire_burst", "group": "pyromancer", "accent": "crimson", "shape": "pillar erupting from a ground circle",
+      "subject": "a pillar of fire erupting straight up from a glowing magic circle on cracked stone ground, chunky crimson ember cubes and stone cubes thrown outward" },
+    { "id": "inferno", "group": "pyromancer", "accent": "blue-hot", "shape": "wide fan-shaped wave spreading outward",
+      "subject": "a wide fan-shaped wave of searing blue-hot flame spreading outward from the lower centre toward the top edges, heat shimmer, small blue cube embers" },
+    { "id": "fire_ring", "group": "pyromancer", "accent": "violet flame", "shape": "closed ring of fire seen from above",
+      "subject": "a closed ring of roaring violet fire seen from slightly above, flames rising from every point of the ring, dark empty centre, small violet cube embers" }
+  ]
+}

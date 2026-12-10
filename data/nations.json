@@ -1,0 +1,55 @@
+{
+  "comment": "M6 国家・クラン・傭兵. nations[0] fights as team A (0), nations[1] as team B (1); accounts store the index, so renaming or recolouring a nation here is a data-only swap (alternatives lists ready-made pairs). emblem ids are the shapes the client draws (client/src/banner.ts).",
+  "nations": [
+    {
+      "id": "sorei",
+      "name": "蒼嶺国",
+      "short": "蒼嶺",
+      "capital": "澄峰",
+      "color": "#3d7fd6",
+      "emblem": "peak",
+      "flavour": "雪をいただく峰々に抱かれた、水と鉄の国。"
+    },
+    {
+      "id": "hibara",
+      "name": "緋原国",
+      "short": "緋原",
+      "capital": "灯野",
+      "color": "#d4543c",
+      "emblem": "sun",
+      "flavour": "夕陽の沈まぬ大平原に、篝火の都を構える国。"
+    }
+  ],
+  "alternatives": [
+    {
+      "a": { "name": "月白国", "short": "月白", "capital": "宵坂", "color": "#7f8fe0", "emblem": "moon" },
+      "b": { "name": "陽炎国", "short": "陽炎", "capital": "日輪台", "color": "#e0a03c", "emblem": "sun" },
+      "flavour": "夜の静けさを尊ぶ国と、真昼の熱気に生きる国。"
+    },
+    {
+      "a": { "name": "鋼嶺連邦", "short": "鋼嶺", "capital": "鎚ノ里", "color": "#5f8aa8", "emblem": "tower" },
+      "b": { "name": "潮騒王国", "short": "潮騒", "capital": "白浜港", "color": "#2fa39a", "emblem": "wave" },
+      "flavour": "鍛冶と鉱山の山国と、交易と船団の海の国。"
+    },
+    {
+      "a": { "name": "翠苑国", "short": "翠苑", "capital": "古樹の庭", "color": "#4fa857", "emblem": "leaf" },
+      "b": { "name": "琥珀国", "short": "琥珀", "capital": "砂時計の市", "color": "#c98a2e", "emblem": "star" },
+      "flavour": "古い森と遺跡を守る国と、砂漠の隊商が築いた国。"
+    }
+  ],
+  "first_choice_bonus": {
+    "comment": "joining the nation with fewer members at the first choice: these materials once (grant key nation:first)",
+    "mats": { "iron_scrap": 6, "mana_stone": 4 }
+  },
+  "merc": {
+    "common_mul": 1.2,
+    "comment": "a 傭兵 (mercenary) war: common materials ×common_mul (floored); core rolls never change"
+  },
+  "clan": {
+    "name_min": 2,
+    "name_max": 12,
+    "max_members": 30,
+    "emblems": ["peak", "sun", "moon", "star", "wave", "flame", "leaf", "tower", "fang", "key", "wing", "eye"],
+    "colors": ["#e8e2d0", "#2b2b33", "#c0392b", "#e67e22", "#f1c40f", "#27ae60", "#16a085", "#2e86de", "#3742a8", "#8e44ad", "#d65db1", "#8d6e4f"]
+  }
+}

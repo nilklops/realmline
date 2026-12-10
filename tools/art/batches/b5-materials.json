@@ -1,0 +1,19 @@
+{
+  "batch": "b5-materials",
+  "family": "materials",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "iron_scrap", "group": "materials", "accent": "rust brown", "shape": "jagged bent chunk of scrap iron",
+      "subject": "a jagged chunk of rough scrap iron, two bent plates riveted together with one broken rivet, dull iron-grey with rust-brown patches and bright scratched edges, small iron cube chips falling off" },
+    { "id": "mana_stone", "group": "materials", "accent": "deep mana blue", "shape": "faceted pointed gemstone",
+      "subject": "a single large faceted mana stone, a long pointed cut crystal standing upright and glowing deep mana blue from within, crisp bright facets, tiny blue cube motes rising around it" },
+    { "id": "fire_core", "group": "materials", "accent": "fire orange", "shape": "glowing cube with a flame swirling inside",
+      "subject": "a single glowing translucent cube of solid fire-orange light floating at a slight angle, a small flame swirling inside it, thin flame tongues licking off its top edges, small ember cubes drifting up" },
+    { "id": "ice_core", "group": "materials", "accent": "ice blue", "shape": "glowing cube crusted with frost spikes",
+      "subject": "a single glowing translucent cube of solid ice-blue light floating at a slight angle, its corners crusted with short sharp frost spikes, a cold mist curling below it, small ice cubes drifting down" },
+    { "id": "thunder_core", "group": "materials", "accent": "thunder yellow", "shape": "glowing cube crackling with lightning arcs",
+      "subject": "a single glowing translucent cube of solid thunder-yellow light floating at a slight angle, jagged lightning arcs crackling from its edges and jumping across its faces, small yellow spark cubes" },
+    { "id": "poison_core", "group": "materials", "accent": "poison violet", "shape": "glowing cube oozing heavy droplets",
+      "subject": "a single glowing translucent cube of solid poison-violet light floating at a slight angle, thick violet venom oozing from its lower edge in heavy drops, small violet bubble cubes rising" }
+  ]
+}

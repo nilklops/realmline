@@ -1,0 +1,41 @@
+{
+  "batch": "b3-actions",
+  "family": "actions",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "mine", "group": "match", "name": "採掘", "accent": "crystal cyan", "shape": "pickaxe striking a crystal",
+      "subject": "an iron pickaxe striking a large glowing crystal-cyan crystal cluster, small cyan crystal cubes chipping off" },
+    { "id": "build", "group": "match", "name": "建築", "accent": "warm orange", "shape": "hammer over stacked bricks",
+      "subject": "a builder's hammer raised over a neat stack of stone bricks, warm-orange sparks where it strikes, small brick cubes" },
+    { "id": "summon", "group": "match", "name": "召喚", "accent": "violet", "shape": "rune circle with a rising crystal",
+      "subject": "a glowing violet summoning rune circle on the ground with a crystal rising out of its centre, small violet cube motes spiralling up" },
+    { "id": "kill", "group": "match", "name": "撃破", "accent": "blood red", "shape": "sword through a cracked helmet",
+      "subject": "a sword driving down through a cracked steel helmet, a blood-red flash at the crack, small steel cube shards" },
+
+    { "id": "channel", "group": "town", "name": "チャンネル", "accent": "teal", "shape": "signpost with branching arrows",
+      "subject": "a wooden signpost with four teal-painted arrow boards pointing in different directions, small teal cube motes" },
+    { "id": "wardrobe", "group": "town", "name": "着替え", "accent": "plum", "shape": "hanger with a draped cloak",
+      "subject": "a wooden clothes hanger with a draped plum-coloured cloak and a folded tunic, small plum cube threads" },
+    { "id": "sortie", "group": "town", "name": "出撃", "accent": "crimson", "shape": "curved war horn",
+      "subject": "a big curved war horn banded with brass, a crimson sound blast bursting from its bell, small crimson cubes" },
+    { "id": "profile", "group": "town", "name": "プロフィール", "accent": "amber", "shape": "scroll with a wax seal",
+      "subject": "a half-unrolled parchment scroll with an amber wax seal and a quill laid across it, small paper cube flecks" },
+    { "id": "chat_near", "group": "town", "name": "近くのチャット", "accent": "white", "shape": "single speech bubble with sound arcs",
+      "subject": "a single rounded speech bubble carved from pale stone with small white sound arcs around it, small white cube motes" },
+    { "id": "chat_channel", "group": "town", "name": "チャンネルチャット", "accent": "sky blue", "shape": "two speech bubbles linked by a beam",
+      "subject": "two overlapping speech bubbles linked by a thin sky-blue beam of light, small sky-blue cube motes along the beam" },
+
+    { "id": "emote_wave", "group": "emotes", "name": "手を振る", "accent": "sunny yellow", "shape": "open hand with motion arcs",
+      "subject": "an open gloved hand raised and waving, sunny-yellow motion arcs on both sides, small yellow cube sparkles" },
+    { "id": "emote_sit", "group": "emotes", "name": "座る", "accent": "soft green", "shape": "cushioned stool",
+      "subject": "a low round wooden stool with a soft-green cushion on top, small green cube leaves around it" },
+    { "id": "emote_clap", "group": "emotes", "name": "拍手", "accent": "orange", "shape": "two hands clapping with burst lines",
+      "subject": "two gloved hands clapping together, orange burst lines radiating from where the palms meet, small orange cube sparks" },
+    { "id": "emote_cheer", "group": "emotes", "name": "喜ぶ", "accent": "pink", "shape": "raised fist with confetti",
+      "subject": "a gloved fist punching up in joy, pink confetti cubes bursting around it" },
+    { "id": "emote_bow", "group": "emotes", "name": "おじぎ", "accent": "lavender", "shape": "hand laid over a heart emblem",
+      "subject": "a gloved hand laid flat over a small heart emblem in a polite gesture, soft lavender glow, small lavender cube motes" },
+    { "id": "emote_point", "group": "emotes", "name": "指さす", "accent": "cyan", "shape": "hand pointing with an arrow",
+      "subject": "a gloved hand seen from the side, fingers curled and the index finger stretched straight out to the upper right, a dotted cyan arrow trail continuing from the fingertip, small cyan cubes" }
+  ]
+}

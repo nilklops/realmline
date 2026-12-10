@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Realmline（レルムライン）</title>
+  <link rel="icon" href="./app/icon-192.png" />
+  <!-- 「ホーム画面に追加」: full screen in landscape (Android reads the manifest; iOS the apple-* tags) -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#1a140e" />
+  <link rel="apple-touch-icon" href="./app/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script src="./wasm_exec.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="picker"><div class="k-panel picker-box"><h1 class="k-title">Realmline</h1><div class="k-body"><p class="picker-note">スタイルを選んでください（開戦前の準備中まで P で変更できます）</p><div id="styles"></div></div></div></div>
+  <p id="status" data-state="wait">読み込み中…</p>
+  <p id="reconnect"></p>
+  <pre id="welcome"></pre>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "batch": "b1-statuses",
+  "family": "statuses",
+  "anchor": "ART/statuses/src/stun.png",
+  "items": [
+    {
+      "id": "stun",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "ghostly white",
+      "shape": "tight spiral of jagged stars",
+      "subject": "a burst of jagged ghostly-white star sparks with a cold pale-violet glow spinning in a tight dizzy spiral, like the ringing after a heavy blow, set against deep blood-red shadow, lit by a heavy ominous dark-red rim light instead of a golden one that outlines every star (a harmful effect)"
+    },
+    {
+      "id": "freeze",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "icy cyan",
+      "shape": "jagged ice crystal cluster",
+      "subject": "a jagged cluster of ice crystals encasing a chunk of stone, frost cubes breaking off, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "snare",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "vivid moss green",
+      "shape": "coiled thorny vines around a stake",
+      "subject": "thick glowing vivid moss-green thorny vines coiling tightly around a short iron stake driven into the ground, the vines bright against the dark, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "slow",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "pale grey-blue",
+      "shape": "cracked hourglass",
+      "subject": "a large cracked hourglass with its sand trickling very slowly, cold pale grey-blue mist curling around it, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "burn",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "smouldering orange",
+      "shape": "single tall flame over embers",
+      "subject": "a single tall licking flame rising from a bed of glowing ember cubes, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "poison",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "toxic purple",
+      "shape": "dripping droplet",
+      "subject": "one large droplet of toxic venom with bubbles inside, dripping, small purple cubes falling, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "disarm",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "cold steel grey",
+      "shape": "sword snapped in two",
+      "subject": "a sword snapped in two, the two blade halves spinning apart with steel cube shards, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "armor_break",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "rust brown",
+      "shape": "cracked round shield",
+      "subject": "a round iron shield split by a deep crack, rusted fragments falling away, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "power_drain",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "deep indigo",
+      "shape": "leaking crystal",
+      "subject": "a blue mana crystal cracking and leaking its light downward into darkness, drained and dimming, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "blind",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "inky black",
+      "shape": "eye veiled by smoke",
+      "subject": "a large pale glowing eye half swallowed by thick swirling ink-black smoke, the smoke edges bright against the dark, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "knockdown",
+      "group": "status_chips",
+      "kind": "debuff",
+      "accent": "bruise magenta",
+      "shape": "helmet toppled on its side",
+      "subject": "a heavy iron helmet knocked over onto its side on the ground with impact dust and tumbling stone cubes, lit by an ominous dark-red rim light instead of a golden one (a harmful effect)"
+    },
+    {
+      "id": "poise",
+      "group": "status_chips",
+      "kind": "buff",
+      "accent": "amber",
+      "shape": "anchor planted in stone",
+      "subject": "a heavy iron anchor planted firmly in cracked stone, unshakable, lit by a strong warm golden rim light (a helpful effect)"
+    },
+    {
+      "id": "guard",
+      "group": "status_chips",
+      "kind": "buff",
+      "accent": "gold",
+      "shape": "tall kite shield with a barrier",
+      "subject": "a tall kite shield with a glowing dome-shaped barrier of light in front of it, lit by a strong warm golden rim light (a helpful effect)"
+    },
+    {
+      "id": "attack_up",
+      "group": "status_chips",
+      "kind": "buff",
+      "accent": "scarlet",
+      "shape": "upright sword with rising energy",
+      "subject": "a sword pointing straight up wrapped in rising scarlet energy, an upward chevron of light behind it, lit by a strong warm golden rim light (a helpful effect)"
+    },
+    {
+      "id": "stealth",
+      "group": "status_chips",
+      "kind": "buff",
+      "accent": "smoky lavender",
+      "shape": "cloak fading into smoke",
+      "subject": "an empty hooded cloak fading into drifting smoke cubes, half transparent, lit by a strong warm golden rim light (a helpful effect)"
+    },
+    {
+      "id": "cast_ready",
+      "group": "status_chips",
+      "kind": "buff",
+      "accent": "rose gold",
+      "shape": "open glowing book",
+      "subject": "an open spellbook with blank glowing pages and a spark of power hovering above it, lit by a strong warm golden rim light (a helpful effect)"
+    },
+    {
+      "id": "summon_resist",
+      "group": "status_chips",
+      "kind": "buff",
+      "accent": "warm bronze",
+      "shape": "bronze-banded stone block",
+      "subject": "a massive stone cube bound with heavy bronze bands, rooted and immovable, lit by a strong warm golden rim light (a helpful effect)"
+    }
+  ]
+}

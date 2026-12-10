@@ -1,0 +1,248 @@
+:root { color-scheme: dark; font-family: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', system-ui, sans-serif; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #c9dcea; color: #f4f1ea; }
+#app { position: fixed; inset: 0; }
+#app canvas { display: block; width: 100%; height: 100%; outline: none; }
+
+/* boot / connection messages */
+#status { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); max-width: min(680px, 90vw);
+  padding: 14px 20px; border-radius: 10px; background: rgba(24, 28, 38, 0.86); font-size: 15px; line-height: 1.6;
+  text-align: center; z-index: 20; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); }
+#status[data-state='ok'] { display: none; }
+#status[data-state='err'] { background: rgba(110, 28, 28, 0.92); }
+#welcome { display: none; }
+
+/* HUD */
+.hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
+.crosshair { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+  border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3); }
+.crosshair::after { content: ''; position: absolute; left: 7px; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.floats, .plates { position: absolute; inset: 0; overflow: hidden; }
+.float { position: absolute; left: 0; top: 0; font: 800 26px/1 var(--k-font); color: #fff; white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.6); text-shadow: var(--k-outline); }
+.float.dmg-me { color: #ff6b5b; }
+.float.dmg-out { color: #ffe9a8; }
+.float.blocked { color: #b8c4d6; font-size: 16px; }
+.float.guard { color: #9fd8ff; font-size: 18px; font-weight: 900; }
+/* M3 ground callouts over a mechanic (gimmick hints: 集まれ / 散れ / 印): centred on their point, hidden off screen */
+.callouts { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* base-camp: the menu over my warehouse (basecamp.ts CampMenu) */
+.camp-menu { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; }
+.camp-title { text-align: center; font: 800 13px/1.3 var(--k-font); color: #ffe9b0; margin-bottom: 3px; letter-spacing: 0.08em; }
+.camp-row { display: flex; gap: 6px; justify-content: center; }
+.hud .camp-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 10px 5px; border-radius: 7px; cursor: pointer;
+  background: rgba(18, 21, 30, 0.84); border: 1px solid rgba(255, 233, 176, 0.6); color: #fff; font: 700 13px/1.25 var(--k-font);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+.camp-btn > .camp-key + .camp-lbl { margin-top: 1px; }
+.camp-key { min-width: 18px; padding: 0 5px; border-radius: 4px; background: #ffe9b0; color: #141720; font: 900 11px/1.45 var(--k-font); text-align: center; text-shadow: none; }
+.camp-sub { font: 600 10px/1.2 var(--k-font); color: #ffb39e; }
+.camp-sub:empty { display: none; }
+.hud .camp-btn.off { opacity: 0.72; }
+.camp-menu.touch .camp-key { display: none; }
+.hud .camp-menu.touch .camp-btn { padding: 9px 14px; font-size: 15px; }
+.callout { position: absolute; left: 0; top: 0; padding: 1px 6px; font: 900 18px/1.2 var(--k-font); white-space: nowrap;
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.8); text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7); }
+.callout.stack { color: #6ffbe0; }
+.callout.marker { color: #f2a0ff; }
+/* M4a: a tower to soak (gold), a memory mark's numeral (big, cyan; the next to burst white), the channel's call over the
+   boss (gold), a chain (violet), knockback / collapse warnings (red) */
+.callout.tower { color: #ffe07a; }
+.callout.seq { font-size: 34px; color: #7fe0ff; }
+.callout.seq.next { color: #ffffff; text-shadow: 0 0 10px rgba(90, 200, 255, 1), 0 2px 3px rgba(0, 0, 0, 0.7); }
+.callout.stop { font-size: 20px; color: #ffe9a8; }
+.callout.chain { color: #f2a0ff; }
+.callout.danger { color: #ff9a80; }
+.callout.ember { color: #ffc060; }
+.callout.marker.me { font-size: 22px; color: #ffffff; text-shadow: 0 0 8px rgba(216, 75, 255, 1), 0 2px 3px rgba(0, 0, 0, 0.7); }
+/* 再点火中 over a brazier being relit: warm, smaller, a backed chip so it reads over the flames */
+.callout.relight { font-size: 15px; color: #fff2a0; padding: 1px 8px; background: rgba(60, 26, 6, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 210, 110, 0.7); -webkit-text-stroke: 0; }
+/* 天墜 caught me: a flash over the whole view (opacity driven per frame) */
+.screen-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen; z-index: 4; }
+.float.status { font-size: 15px; color: #bfe9ff; }
+/* the healer: heals in green, the 加護 barrier's absorption in pale gold */
+.float.heal { color: #8ff58a; font-size: 22px; }
+.float.guard.aegis { color: #ffe9a0; font-size: 16px; }
+.float.kill { font-size: 20px; color: #ffd27a; }
+.float.kill.assist { font-size: 28px; font-weight: 800; color: #ffd27a; letter-spacing: 0.06em; -webkit-text-stroke: 1px rgba(40, 24, 0, 0.85); }
+.plate { position: absolute; left: 0; top: 0; text-align: center; font: 800 12px/1.25 var(--k-font); text-shadow: var(--k-outline); }
+.plate .pname { white-space: nowrap; }
+.plate.team0 .pname { color: #cfe0ff; }
+.plate.team1 .pname { color: #ffd6c9; }
+.plate .ptag { display: inline-block; margin-bottom: 1px; padding: 0 3px; font: 800 9px/12px var(--k-font); letter-spacing: 0.5px; color: #1a1c22; text-shadow: none; background: rgba(230, 232, 238, 0.85); box-shadow: 0 0 0 1px #000; }
+.plate .track { width: 64px; height: 5px; margin: 2px auto 0; background: #0b0a0c; overflow: hidden; box-shadow: 0 0 0 1px #000; }
+.plate .fill { height: 100%; }
+.plate.team0 .fill { background: var(--team-a); }
+.plate.team1 .fill { background: var(--team-b); }
+.plate.team0 .pname::before { content: '▲ '; color: #8fb8ff; }
+.plate.team1 .pname::before { content: '■ '; color: #ff9b80; }
+/* mass war: a nameless bar (an enemy near me) and a far ally's dot */
+.plate.noname .pname, .plate.noname .ptag, .plate.noname .pclan, .plate.dot .pname, .plate.dot .ptag, .plate.dot .pclan, .plate.dot .track { display: none; }
+.plate.noname .track { width: 44px; height: 4px; }
+.plate.dot::after { content: ''; display: block; width: 7px; height: 7px; margin: 0 auto; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.8); }
+.plate.dot.team0::after { background: #8fb8ff; }
+.plate.dot.team1::after { background: #ff9b80; }
+/* centring and UI scale use the individual translate/scale properties, never transform: the kit's k-toast-in
+   animation (fill both) owns transform and would otherwise leave the toast unscaled with its left edge at centre */
+.k-toast.toast { position: absolute; left: 50%; top: 18%; z-index: 6; display: none; max-width: min(640px, 80vw); translate: -50% 0; scale: var(--ui-scale); transform-origin: 50% 0; }
+.k-toast.toast.on { display: block; }
+/* M5: with a town panel open on the right (工房, 門, …) the toast centres in the space left of it, never under it */
+:has(> .k-panel.town-panel.on) > .k-toast.toast { left: calc((100% - 520px * var(--ui-scale)) / 2); max-width: calc((100% - 560px * var(--ui-scale)) / var(--ui-scale)); }
+[data-input='touch'] :has(> .k-panel.town-panel.on) > .k-toast.toast { top: 42%; left: calc((100% - min(500px, 100%)) / 2); max-width: calc((100% - min(520px, 100%)) / var(--ui-scale)); }
+.center-msg { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); display: none; white-space: nowrap;
+  font: 800 26px/1.3 var(--k-font); letter-spacing: 0.06em; color: var(--k-text); text-shadow: var(--k-outline), 0 2px 8px rgba(0, 0, 0, 0.6); }
+.center-msg.on { display: block; }
+
+/* ---------------------------------------------------------------- war layer (Task 13) */
+:root { --team-a: #5f9cff; --team-b: #ff7a5c; --panel: rgba(22, 26, 36, 0.78); --edge: rgba(236, 224, 196, 0.35); --gold: #f2cf63; }
+.hud button { pointer-events: auto; }
+.hud button:not(.k-btn):not(.k-slot):not(.k-row) { font: inherit; }
+#reconnect { position: fixed; left: 50%; top: 30%; transform: translateX(-50%); z-index: 30; display: none; max-width: min(640px, 90vw);
+  padding: 16px 22px; border-radius: 12px; background: rgba(28, 30, 44, 0.92); border: 2px solid var(--gold); font-size: 16px; line-height: 1.6; text-align: center; }
+/* a war's automatic reconnect (main.ts runMatch): a small pill at the top, the war visible behind it, a spinner before the text */
+#reconnect.mini { top: 72px; max-width: min(520px, 90vw); padding: 7px 16px 7px 36px; border-radius: 999px; background: rgba(28, 30, 44, 0.88);
+  border-width: 1px; font-size: 14px; line-height: 1.4; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+#reconnect.mini::before { content: ''; position: absolute; left: 13px; top: 50%; width: 12px; height: 12px; margin-top: -8px; border-radius: 50%;
+  border: 2px solid rgba(232, 196, 106, 0.3); border-top-color: var(--gold); animation: rc-spin 0.9s linear infinite; }
+@keyframes rc-spin { to { transform: rotate(360deg); } }
+#reconnect.on { display: block; }
+.flag { flex: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5)); }
+
+
+/* shared buttons and dialogs */
+.hud button.primary, .hud button.ghost { padding: 7px 14px; border-radius: 8px; border: 2px solid #e8dcc0; background: #3e4a66; color: #fff; cursor: var(--k-cursor-pointer); font-size: 14px; }
+.hud button.ghost { background: transparent; border-color: rgba(232, 220, 192, 0.5); }
+.hud button.primary:hover { background: #4f5d80; }
+.hud button:disabled { opacity: 0.4; cursor: var(--k-cursor); }
+
+
+/* building plates */
+.plate.bplate .pname { font-size: 11px; background: rgba(14, 12, 18, 0.62); padding: 0 5px; box-shadow: 0 0 0 1px rgba(232, 196, 106, 0.25); }
+.plate.bplate .track { width: 84px; }
+
+
+.stealth-tag { display: none; text-align: center; font-size: 13px; letter-spacing: 0.15em; color: #cfe4ff; }
+.stealth-tag.on { display: block; }
+
+/* the summon banner */
+.summon-banner { position: absolute; left: 50%; top: 30%; transform: translate(-50%, -50%) scale(0.9); font-size: 40px; font-weight: bold; letter-spacing: 0.3em;
+  color: #efe8ff; text-shadow: 0 0 18px rgba(160, 130, 255, 0.9), 0 2px 3px rgba(0, 0, 0, 0.7); opacity: 0; transition: opacity 0.25s, transform 0.4s; white-space: nowrap; }
+.summon-banner.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.summon-banner small { display: block; font-size: 15px; letter-spacing: 0.15em; opacity: 0.85; text-align: center; }
+
+/* ---------------------------------------------------------------- hit feedback (Task 40) */
+.float.dmg-mine { font-size: 34px; font-weight: 900; color: #ffffff; -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 0 6px rgba(255, 210, 120, 0.9), 0 2px 3px rgba(0, 0, 0, 0.7); }
+.float.dmg-mine.heavy { font-size: 44px; color: #ffb347; text-shadow: 0 0 10px rgba(255, 120, 40, 0.95), 0 2px 3px rgba(0, 0, 0, 0.7); }
+.float.dmg-me { font-size: 28px; }
+.float.dmg-mine.area { color: #ffe27a; letter-spacing: 0.5px; }
+.float.dmg-mine.area.heavy { color: #ffb347; }
+.float.kill.mine { font-size: 46px; font-weight: 900; color: #ff4b3a; letter-spacing: 0.08em; -webkit-text-stroke: 2px rgba(40, 0, 0, 0.85);
+  text-shadow: 0 0 14px rgba(255, 70, 40, 0.95); }
+.crosshair { transition: none; }
+.fb-marker { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; display: none; --mk: #ffffff; }
+.fb-marker[data-kind='heavy'] { --mk: #ff9a2e; }
+.fb-marker[data-kind='kill'] { --mk: #ff3b2f; width: 58px; height: 58px; }
+.fb-marker i { position: absolute; left: 50%; top: 50%; width: 13px; height: 3px; margin: -1.5px 0 0 -6.5px; background: var(--mk);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 0 6px var(--mk); border-radius: 1px; }
+.fb-marker i:nth-child(1) { transform: rotate(45deg) translateX(-15px); }
+.fb-marker i:nth-child(2) { transform: rotate(135deg) translateX(-15px); }
+.fb-marker i:nth-child(3) { transform: rotate(225deg) translateX(-15px); }
+.fb-marker i:nth-child(4) { transform: rotate(315deg) translateX(-15px); }
+.fb-marker[data-kind='kill'] i { width: 18px; height: 4px; margin: -2px 0 0 -9px; }
+.fb-count { position: absolute; left: 100%; top: -4px; margin-left: 2px; font-size: 18px; font-weight: 900; color: var(--mk); -webkit-text-stroke: 1px rgba(0, 0, 0, 0.7); white-space: nowrap; }
+.fb-edge { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at center, rgba(160, 0, 0, 0) 42%, rgba(190, 10, 10, 0.5) 68%, rgba(215, 0, 0, 0.95) 100%);
+  box-shadow: inset 0 0 60px 18px rgba(230, 0, 0, 0.85); }
+.fb-arcs { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.fb-arc { position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%; display: none; box-sizing: border-box;
+  border: 9px solid transparent; border-top-color: rgba(255, 40, 30, 0.95); filter: drop-shadow(0 0 6px rgba(255, 30, 20, 0.9));
+  -webkit-mask: conic-gradient(from -40deg, #000 0deg, #000 80deg, transparent 80deg); mask: conic-gradient(from -40deg, #000 0deg, #000 80deg, transparent 80deg); }
+.fb-ring { position: absolute; left: 0; top: 0; display: none; border-radius: 50%; box-sizing: border-box; border: 3px solid #ff5a3c;
+  box-shadow: 0 0 8px rgba(255, 80, 50, 0.9), inset 0 0 6px rgba(255, 80, 50, 0.7); }
+.fb-ring.ally { border-color: #6fa8ff; box-shadow: 0 0 8px rgba(100, 160, 255, 0.9); }
+.plate .track { position: relative; }
+.plate .trail { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(255, 255, 255, 0.92); }
+.plate .fill { position: relative; }
+.plate.focus .track { width: 104px; height: 8px; box-shadow: 0 0 0 1px #000, 0 0 0 2px rgba(255, 255, 255, 0.6); }
+.plate.target .pname { font-size: 14px; color: #fff; background: rgba(150, 34, 22, 0.75); padding: 0 6px; box-shadow: 0 0 0 1px #000; }
+
+/* ---- town (client/src/town) ---- */
+.town-hud { position: fixed; inset: 0; pointer-events: none; color: #f3f1ea; font-family: var(--k-font); font-size: 13px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+/* the channel line, the bars, the chat, the toast and the panels are on the kit: kit.css "town HUD" / "town panels" */
+.town-hud .th-cross { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); display: none; }
+.town-hud .th-cross::after { content: ''; position: absolute; left: 5px; top: 5px; width: 3px; height: 3px; border-radius: 50%; background: #fff; }
+.town-hud .th-cross.on { display: block; }
+.town-hud .th-cross.hit { border-color: #ffd36b; transform: scale(1.25); }
+.town-hud .th-aim { position: absolute; left: 50%; top: 50%; margin-top: 16px; transform: translateX(-50%); padding: 2px 8px; background: rgba(0, 0, 0, 0.5); border-radius: 3px; font-size: 12px; white-space: nowrap; display: none; }
+.town-hud .th-aim.on { display: block; }
+.town-hud .th-plates { position: absolute; inset: 0; overflow: hidden; }
+.th-place { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; }
+.th-place .tpl-name { padding: 3px 16px 4px; font-size: 26px; font-weight: bold; letter-spacing: 0.18em; color: #fdf6df; background: rgba(20, 38, 34, 0.72); border: 2px solid #2f9a7e; border-radius: 5px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
+.th-place .tpl-soon { padding: 1px 8px; font-size: 12px; font-weight: bold; color: #1d2521; background: #e9c66a; border-radius: 3px; text-shadow: none; letter-spacing: 0.1em; }
+.tplate { position: absolute; left: 0; top: 0; text-align: center; white-space: nowrap; }
+.tplate .tp-name { font-size: 12px; }
+.tplate .tp-emote { font-size: 12px; color: #ffe9a8; }
+.tplate .tp-yu { font-size: 11px; color: #ffd0c0; text-shadow: 0 0 6px rgba(255, 150, 110, 0.9), 0 1px 2px #000; letter-spacing: 0.05em; }
+.tplate .ptag { display: inline-block; margin-right: 3px; padding: 0 3px; font-size: 9px; font-weight: bold; line-height: 12px; color: #1a1c22; background: rgba(230, 232, 238, 0.85); border-radius: 3px; text-shadow: none; vertical-align: 1px; }
+/* near chat bubbles over the heads (inside the name plate) */
+.tplate .tbubble { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-bottom: 6px; }
+.tplate .tb-say { position: relative; max-width: 220px; padding: 4px 9px; font-size: 13px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; color: #1d2521; background: #fbfaf4; border: 1px solid #c9d8cf; border-radius: 9px; text-shadow: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.tplate .tb-say:not(:last-child) { opacity: 0.82; font-size: 12px; }
+.tplate .tb-say:last-child::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -5px; border: 5px solid transparent; border-top-color: #fbfaf4; border-bottom: 0; }
+
+/* M6: the clan banner and name on the name plates (town and war), the nation mark, the 傭兵 tag */
+.tplate .tp-bn { width: 14px; height: 18px; margin-right: 3px; vertical-align: -4px; }
+.tplate .tp-nat { display: inline-block; width: 7px; height: 7px; margin-right: 4px; vertical-align: 1px; box-shadow: 0 0 0 1px #000; }
+.tplate .tp-clan { font-size: 11px; line-height: 1.15; color: #f3e7c4; }
+.plate .pclan { display: flex; align-items: center; justify-content: center; gap: 3px; font: 700 10px/13px var(--k-font); color: #f3e7c4; }
+.plate .pbn { width: 12px; height: 15px; }
+.plate .ptag.pmerc { margin-left: 2px; color: #2a1a04; background: #e6b04a; }
+
+/* the tutorial (hud/tutorial.ts): the objective panel top left, under the gauges; the target marker over the view */
+.tut-panel { pointer-events: auto; width: 330px; padding: 10px 12px 8px; display: flex; flex-direction: column; gap: 6px; position: relative;
+  box-shadow: inset 4px 0 0 #6ffbe0, 0 0 0 1px #000; }
+.tut-panel.enter { animation: tut-in 0.35s ease-out; }
+@keyframes tut-in { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.tut-head { display: flex; align-items: center; gap: 10px; }
+.tut-ch { font: 800 14px/1.3 var(--k-font); color: var(--k-gold); text-shadow: var(--k-outline); white-space: nowrap; }
+.tut-dots { display: flex; gap: 4px; flex-wrap: wrap; }
+.tut-dot { width: 9px; height: 9px; background: rgba(255, 255, 255, 0.18); box-shadow: 0 0 0 1px #000; }
+.tut-dot.done { background: #6ffbe0; }
+.tut-dot.cur { background: var(--k-gold); box-shadow: 0 0 0 1px #000, 0 0 6px var(--k-gold); }
+.tut-text { font: 700 16px/1.5 var(--k-font); color: #fff; text-shadow: var(--k-outline); white-space: pre-line; }
+.tut-sub { font: 600 13px/1.4 var(--k-font); color: #ffd28a; }
+.tut-count { align-self: flex-start; padding: 1px 8px; font: 900 15px/1.5 var(--k-font); color: #12201e; background: #6ffbe0; }
+.tut-cleared { position: absolute; right: 10px; top: -14px; padding: 2px 12px; font: 900 20px/1.4 var(--k-font); color: #12201e;
+  background: #6ffbe0; box-shadow: 0 0 0 2px #000, 0 0 14px #6ffbe0; animation: tut-pop 0.3s ease-out; }
+@keyframes tut-pop { from { transform: scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.tut-keys { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.tut-btn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid rgba(232, 196, 106, 0.45);
+  background: rgba(8, 7, 10, 0.7); color: var(--k-text-dim); font: 700 12px/1.4 var(--k-font); cursor: var(--k-cursor-pointer); }
+.tut-btn:hover { color: #fff; border-color: var(--k-gold); }
+.tut-btn .k-key { font-size: 11px; }
+.tut-menu { display: flex; flex-direction: column; gap: 4px; }
+.tut-goto { justify-content: flex-start; font-size: 13px; }
+.tut-goto.cur { color: var(--k-gold); border-color: var(--k-gold); }
+.tut-panel.over .tut-keys, .tut-panel.over .tut-dots, .tut-panel.final .tut-skip, .tut-panel.final .tut-chs { display: none; }
+.tut-panel.over .tut-text { color: var(--k-gold-light); font-size: 18px; }
+.tut-marker { position: absolute; left: 0; top: 0; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  margin: -14px 0 0 -40px; width: 80px; }
+.tut-marker-gem { width: 16px; height: 16px; transform: rotate(45deg); background: #6ffbe0; box-shadow: 0 0 0 2px #000, 0 0 12px #6ffbe0;
+  animation: tut-gem 1.1s ease-in-out infinite alternate; }
+@keyframes tut-gem { from { opacity: 0.65; } to { opacity: 1; } }
+.tut-marker-d { font: 900 14px/1.2 var(--k-font); color: #fff; text-shadow: var(--k-outline); }
+.tut-marker-arrow { display: none; position: absolute; left: 32px; top: 0; width: 16px; height: 16px; }
+.tut-marker-arrow::after { content: ''; position: absolute; left: 22px; top: 2px; border: 6px solid transparent; border-left: 10px solid #6ffbe0; }
+.tut-marker.edge .tut-marker-arrow { display: block; }
+
+/* the practice range (hud/range.ts): its panel top left, where the tutorial's sits */
+.rng-panel { pointer-events: auto; width: 320px; padding: 10px 12px 8px; display: flex; flex-direction: column; gap: 7px;
+  box-shadow: inset 4px 0 0 var(--k-gold), 0 0 0 1px #000; }
+.rng-head { display: flex; align-items: baseline; gap: 10px; }
+.rng-title { font: 800 15px/1.3 var(--k-font); color: var(--k-gold); text-shadow: var(--k-outline); }
+.rng-style { font: 700 15px/1.3 var(--k-font); color: #fff; text-shadow: var(--k-outline); }
+.rng-pick { align-self: flex-start; font-size: 14px; }
+.rng-toggle.on { color: #12201e; background: #6ffbe0; border-color: #6ffbe0; }
+.rng-meter { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 6px 8px; background: rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(232, 196, 106, 0.3); }
+.rng-k { font: 600 12px/1.6 var(--k-font); color: var(--k-text); white-space: nowrap; }
+.rng-v { font: 800 14px/1.5 var(--k-font); color: #fff; text-align: right; white-space: nowrap; text-shadow: var(--k-outline); font-variant-numeric: tabular-nums; }
+.rng-panel.over .tut-btn { display: none; }

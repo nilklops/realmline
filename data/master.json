@@ -1,0 +1,4639 @@
+{
+  "meta": {
+    "version": "0.2.0",
+    "date": "2026-11-24",
+    "project": "Realmline",
+    "status": "playtest_proposal",
+    "units": {
+      "distance": "m",
+      "time": "ms (unless _sec)",
+      "angles": "deg",
+      "hp": "points",
+      "pw": "points"
+    },
+    "notice": "新作の初期調整案。数値・名称・地形はすべて本作のもの。"
+  },
+  "config": {
+    "factions": 2,
+    "contested_territories": 7,
+    "concurrent_wars": 1,
+    "base_hp_infantry": 1000,
+    "base_pw": 100,
+    "pw_regen_amount": 16,
+    "pw_regen_interval_ms": 3000,
+    "pw_regen_crouch_ms": 1500,
+    "pw_regen_skip_during_attack": true,
+    "movement_speed_mps": 5,
+    "step_distance_m": 3.5,
+    "step_startup_ms": 300,
+    "step_invincible_ms": 450,
+    "step_recovery_ms": 250,
+    "damage_overlap_ms": 180,
+    "respawn_initial_sec": 14,
+    "respawn_increment_sec": 3,
+    "respawn_cap_sec": 29,
+    "respawn_invulnerability_ms": 2500,
+    "item_budget": 150,
+    "skill_slots": 8,
+    "loadout_budget": 16,
+    "min_declaration_votes": 3,
+    "declaration_vote_sec": 60,
+    "preparation_sec": 60,
+    "reconnect_reserve_sec": 90,
+    "seat_bot_grace_sec": 60,
+    "territory_grid_resolution": 256,
+    "territory_tick_sec": 5,
+    "server_tick_hz": 30,
+    "near_replication_hz": 20,
+    "far_replication_hz": 5,
+    "mid_replication_hz": 10,
+    "replication_close_m": 30,
+    "radar_far_hz": 0.2,
+    "kill_crystal_gain": 3,
+    "death_crystal_loss": 3,
+    "personal_crystal_cap": 50,
+    "self_mine_cap": 25,
+    "mine_fast_until": 12,
+    "mine_fast_ms": 5000,
+    "mine_slow_ms": 10000,
+    "heal_tick_ms": 5000,
+    "heal_tick_hp": 50,
+    "trade_range_m": 4,
+    "warehouse_range_m": 8,
+    "warehouse_cap": 300,
+    "mining_range_m": 5,
+    "construction_range_m": 5,
+    "build_max_slope_deg": 20,
+    "war_hp": 10000,
+    "war_time_tie": "defender",
+    "base_direct_attack": false,
+    "dot_can_kill": false,
+    "friendly_fire": false,
+    "pve_required": false,
+    "queue_expiry_sec": 300,
+    "territory_cooldown_sec": 300,
+    "warehouse_transfer_max": 50,
+    "warehouse_transfer_interval_ms": 1000,
+    "normal_hitstun_ms": 220,
+    "summon_cancel_ms": 1000,
+    "item_use_recovery_ms": 600,
+    "lag_compensation_max_ms": 150,
+    "infantry_radar_radius_m": 20,
+    "near_radar_hz": 5,
+    "guard_tower_range_m": 12,
+    "guard_tower_interval_ms": 10000,
+    "guard_tower_damage": 60,
+    "dot_tick_ms": 3000,
+    "power_drain_tick_ms": 2000,
+    "assist_window_ms": 10000,
+    "camera_distance_min_m": 3,
+    "camera_distance_max_m": 15,
+    "camera_horizontal_fov_deg": 90,
+    "camera_pitch_down_max_deg": 75,
+    "build_rotation_step_deg": 90
+  },
+  "modes": [
+    {
+      "id": "war_5",
+      "players_per_team": 5,
+      "min_humans_per_team": 5,
+      "max_duration_sec": 600,
+      "map_size_m": 250,
+      "base_hp": 10000,
+      "territory_radius_m": 39.06,
+      "small_radius_m": 25.0,
+      "base_radius_m": 31.25,
+      "expected_avg_area_fraction": 0.4,
+      "expected_deaths": 25,
+      "expected_weighted_building_losses": 4,
+      "territory_damage_per_tick_at_full": 125.0,
+      "death_damage": 100.0,
+      "building_damage_unit": 375.0,
+      "tower_cap": 4,
+      "small_tower_cap": 2,
+      "guard_tower_cap": 2,
+      "crystal_nodes": 3,
+      "base_node_reserve": 120,
+      "side_node_reserve": 94,
+      "summon_total_cap": 1,
+      "initial_crystals": 0,
+      "enabled": true,
+      "phase": "MVP"
+    },
+    {
+      "id": "war_15",
+      "players_per_team": 15,
+      "min_humans_per_team": 15,
+      "max_duration_sec": 1200,
+      "map_size_m": 450,
+      "base_hp": 10000,
+      "territory_radius_m": 70.31,
+      "small_radius_m": 45.0,
+      "base_radius_m": 56.25,
+      "expected_avg_area_fraction": 0.4,
+      "expected_deaths": 75,
+      "expected_weighted_building_losses": 10,
+      "territory_damage_per_tick_at_full": 62.5,
+      "death_damage": 33.333333,
+      "building_damage_unit": 150.0,
+      "tower_cap": 10,
+      "small_tower_cap": 3,
+      "guard_tower_cap": 6,
+      "crystal_nodes": 5,
+      "base_node_reserve": 350,
+      "side_node_reserve": 273,
+      "summon_total_cap": 3,
+      "initial_crystals": 0,
+      "enabled": true,
+      "phase": "MVP"
+    },
+    {
+      "id": "war_30",
+      "players_per_team": 30,
+      "min_humans_per_team": 30,
+      "max_duration_sec": 1500,
+      "map_size_m": 440,
+      "base_hp": 10000,
+      "territory_radius_m": 68.75,
+      "small_radius_m": 44.0,
+      "base_radius_m": 55.0,
+      "expected_avg_area_fraction": 0.4,
+      "expected_deaths": 125,
+      "expected_weighted_building_losses": 12,
+      "territory_damage_per_tick_at_full": 50.0,
+      "death_damage": 20.0,
+      "building_damage_unit": 125.0,
+      "tower_cap": 18,
+      "small_tower_cap": 4,
+      "guard_tower_cap": 9,
+      "crystal_nodes": 7,
+      "base_node_reserve": 560,
+      "side_node_reserve": 376,
+      "summon_total_cap": 5,
+      "initial_crystals": 0,
+      "enabled": true,
+      "phase": "M8"
+    },
+    {
+      "id": "war_50",
+      "players_per_team": 50,
+      "min_humans_per_team": 50,
+      "max_duration_sec": 1800,
+      "map_size_m": 520,
+      "base_hp": 10000,
+      "territory_radius_m": 81.25,
+      "small_radius_m": 52.0,
+      "base_radius_m": 65.0,
+      "expected_avg_area_fraction": 0.4,
+      "expected_deaths": 200,
+      "expected_weighted_building_losses": 15,
+      "territory_damage_per_tick_at_full": 41.666667,
+      "death_damage": 12.5,
+      "building_damage_unit": 100.0,
+      "tower_cap": 25,
+      "small_tower_cap": 5,
+      "guard_tower_cap": 12,
+      "crystal_nodes": 7,
+      "base_node_reserve": 900,
+      "side_node_reserve": 600,
+      "summon_total_cap": 8,
+      "initial_crystals": 0,
+      "enabled": true,
+      "phase": "M8"
+    },
+    {
+      "id": "war_100",
+      "players_per_team": 100,
+      "min_humans_per_team": 100,
+      "max_duration_sec": 2100,
+      "map_size_m": 700,
+      "base_hp": 10000,
+      "territory_radius_m": 109.375,
+      "small_radius_m": 70.0,
+      "base_radius_m": 87.5,
+      "expected_avg_area_fraction": 0.4,
+      "expected_deaths": 450,
+      "expected_weighted_building_losses": 30,
+      "territory_damage_per_tick_at_full": 35.714286,
+      "death_damage": 5.555556,
+      "building_damage_unit": 50.0,
+      "tower_cap": 45,
+      "small_tower_cap": 8,
+      "guard_tower_cap": 20,
+      "crystal_nodes": 11,
+      "base_node_reserve": 1600,
+      "side_node_reserve": 850,
+      "summon_total_cap": 14,
+      "initial_crystals": 0,
+      "enabled": true,
+      "phase": "R1"
+    }
+  ],
+  "styles": [
+    {
+      "id": "guardian",
+      "family_id": "line",
+      "name": "盾衛士",
+      "attack": 90,
+      "defense": 140,
+      "role": "盾・拘束",
+      "enabled": true,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "vanguard",
+      "family_id": "line",
+      "name": "戦斧兵",
+      "attack": 106,
+      "defense": 108,
+      "role": "範囲・突撃",
+      "enabled": true,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "pyromancer",
+      "family_id": "caster",
+      "name": "火術士",
+      "attack": 105,
+      "defense": 90,
+      "role": "火力・炎上",
+      "enabled": true,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "frostbinder",
+      "family_id": "caster",
+      "name": "氷術士",
+      "attack": 100,
+      "defense": 95,
+      "role": "凍結・鈍足",
+      "enabled": true,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "stormcaller",
+      "family_id": "caster",
+      "name": "雷術士",
+      "attack": 105,
+      "defense": 90,
+      "role": "遠距離・地点指定",
+      "enabled": true,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "ranger",
+      "family_id": "skirmish",
+      "name": "弓兵",
+      "attack": 90,
+      "defense": 100,
+      "role": "遠距離妨害",
+      "enabled": true,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "infiltrator",
+      "family_id": "skirmish",
+      "name": "影刃兵",
+      "attack": 100,
+      "defense": 100,
+      "role": "潜伏・妨害",
+      "enabled": true,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "mender",
+      "family_id": "caster",
+      "name": "祈り手",
+      "attack": 80,
+      "defense": 75,
+      "role": "回復・支援",
+      "enabled": true,
+      "hp": 820,
+      "pw": 100
+    },
+    {
+      "id": "greatblade",
+      "family_id": "line",
+      "name": "大剣兵",
+      "attack": 125,
+      "defense": 98,
+      "role": "範囲火力",
+      "enabled": false,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "gunner",
+      "family_id": "skirmish",
+      "name": "銃兵",
+      "attack": 95,
+      "defense": 100,
+      "role": "射撃支援",
+      "enabled": false,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "arcanist",
+      "family_id": "caster",
+      "name": "魔導術士",
+      "attack": 105,
+      "defense": 90,
+      "role": "特殊魔法",
+      "enabled": false,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "duelist",
+      "family_id": "duel",
+      "name": "決闘士",
+      "attack": 105,
+      "defense": 105,
+      "role": "回避・遊撃",
+      "enabled": false,
+      "hp": 1000,
+      "pw": 100
+    },
+    {
+      "id": "siegebreaker",
+      "family_id": "siege",
+      "name": "破城拳士",
+      "attack": 105,
+      "defense": 110,
+      "role": "対建築",
+      "enabled": false,
+      "hp": 1000,
+      "pw": 100
+    }
+  ],
+  "family_counters": {
+    "bonus": 0.1,
+    "beats": [
+      { "family": "line", "beats": "skirmish" },
+      { "family": "caster", "beats": "line" },
+      { "family": "skirmish", "beats": "caster" }
+    ]
+  },
+  "statuses": [
+    {
+      "id": "stun",
+      "name": "崩れ",
+      "duration_ms": 1200,
+      "immunity_after_ms": 8000,
+      "category": "hard_cc",
+      "stack_rule": "reject",
+      "rule": "移動・攻撃・回避不可、詠唱中断"
+    },
+    {
+      "id": "snare",
+      "name": "縛り",
+      "duration_ms": 2500,
+      "immunity_after_ms": 12000,
+      "category": "root",
+      "stack_rule": "reject",
+      "rule": "移動・回避不可（行動可）、近接攻撃を受けると解除"
+    },
+    {
+      "id": "slow",
+      "name": "鈍り",
+      "duration_ms": 10000,
+      "immunity_after_ms": 0,
+      "category": "slow",
+      "stack_rule": "stronger",
+      "rule": "移動速度低下"
+    },
+    {
+      "id": "burn",
+      "name": "焦げ",
+      "duration_ms": 9000,
+      "immunity_after_ms": 0,
+      "category": "dot",
+      "stack_rule": "stronger",
+      "rule": "3秒間隔、HP1で停止"
+    },
+    {
+      "id": "poison",
+      "name": "毒",
+      "duration_ms": 12000,
+      "immunity_after_ms": 0,
+      "category": "dot",
+      "stack_rule": "stronger",
+      "rule": "3秒間隔、HP1で停止"
+    },
+    {
+      "id": "disarm",
+      "name": "封",
+      "duration_ms": 4000,
+      "immunity_after_ms": 12000,
+      "category": "disarm",
+      "stack_rule": "reject",
+      "rule": "通常攻撃以外のスキル発動不可"
+    },
+    {
+      "id": "knockdown",
+      "name": "転倒",
+      "duration_ms": 1800,
+      "immunity_after_ms": 2000,
+      "category": "hard_cc",
+      "stack_rule": "reject",
+      "rule": "転倒中は無敵"
+    },
+    {
+      "id": "poise",
+      "name": "踏ん張り",
+      "duration_ms": 120000,
+      "immunity_after_ms": 0,
+      "category": "buff",
+      "stack_rule": "refresh",
+      "rule": "通常のけぞり無効、スタン等は有効"
+    },
+    {
+      "id": "stealth",
+      "name": "影",
+      "duration_ms": 60000,
+      "immunity_after_ms": 0,
+      "category": "stealth",
+      "stack_rule": "refresh",
+      "rule": "敵レーダー非表示、詠唱・被弾で解除、解除後の初撃で印"
+    },
+    {
+      "id": "summon_resist",
+      "name": "召喚耐性",
+      "duration_ms": 6000,
+      "immunity_after_ms": 0,
+      "category": "buff",
+      "stack_rule": "refresh",
+      "rule": "拘束・吹き飛ばし耐性"
+    },
+    {
+      "id": "chill",
+      "name": "冷え",
+      "duration_ms": 6000,
+      "immunity_after_ms": 0,
+      "category": "debuff",
+      "stack_rule": "stack",
+      "rule": "重ねがけで溜まり、3つで縛りに変わる"
+    },
+    {
+      "id": "static",
+      "name": "痺れ",
+      "duration_ms": 6000,
+      "immunity_after_ms": 0,
+      "category": "debuff",
+      "stack_rule": "reject",
+      "rule": "次の被弾で近くの味方2人へ半分の雷が走る"
+    },
+    {
+      "id": "mark",
+      "name": "印",
+      "duration_ms": 8000,
+      "immunity_after_ms": 0,
+      "category": "debuff",
+      "stack_rule": "refresh",
+      "rule": "受けるダメージ増加（誰からでも）"
+    },
+    {
+      "id": "brace",
+      "name": "盾構え",
+      "duration_ms": 8000,
+      "immunity_after_ms": 0,
+      "category": "buff",
+      "stack_rule": "refresh",
+      "rule": "正面の弾・直線を止め、正面の攻撃を軽減、のけぞらない"
+    },
+    {
+      "id": "rally",
+      "name": "昂り",
+      "duration_ms": 20000,
+      "immunity_after_ms": 0,
+      "category": "buff",
+      "stack_rule": "refresh",
+      "rule": "与ダメージ増加、近くの味方に半分"
+    },
+    {
+      "id": "aegis",
+      "name": "加護",
+      "duration_ms": 5000,
+      "immunity_after_ms": 0,
+      "category": "buff",
+      "stack_rule": "stronger",
+      "rule": "受けるダメージを吸収する光の守り（吸収しきると消える）"
+    },
+    {
+      "id": "haste",
+      "name": "追い風",
+      "duration_ms": 6000,
+      "immunity_after_ms": 0,
+      "category": "buff",
+      "stack_rule": "refresh",
+      "rule": "移動速度上昇"
+    }
+  ],
+  "skills": [
+    {
+      "id": "basic_melee",
+      "name": "通常斬撃",
+      "style_ids": [
+        "guardian",
+        "vanguard",
+        "infiltrator"
+      ],
+      "family_id": "line",
+      "pw_cost": 0,
+      "power": 100,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 75.0,
+      "startup_ms": 200,
+      "active_ms": 100,
+      "recovery_ms": 450,
+      "projectile_speed_mps": null,
+      "build_points": 0,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "basic_magic",
+      "name": "魔力弾",
+      "style_ids": [
+        "pyromancer",
+        "frostbinder",
+        "stormcaller"
+      ],
+      "family_id": "caster",
+      "pw_cost": 0,
+      "power": 92,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 18.0,
+      "radius_or_half_width_m": 0.5,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 50,
+      "recovery_ms": 450,
+      "projectile_speed_mps": 60,
+      "build_points": 0,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "basic_bow",
+      "name": "通常射撃",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 0,
+      "power": 80,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 25.0,
+      "radius_or_half_width_m": 0.4,
+      "angle_deg": 0.0,
+      "startup_ms": 250,
+      "active_ms": 50,
+      "recovery_ms": 400,
+      "projectile_speed_mps": 60,
+      "build_points": 0,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "resolve",
+      "name": "踏ん張り",
+      "style_ids": [
+        "guardian",
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 10,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "self",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 0.0,
+      "startup_ms": 200,
+      "active_ms": 0,
+      "recovery_ms": 450,
+      "projectile_speed_mps": null,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "poise",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "wind_cut",
+      "name": "標投げ",
+      "style_ids": [
+        "guardian",
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 18,
+      "power": 70,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 18.0,
+      "radius_or_half_width_m": 0.6,
+      "angle_deg": 0.0,
+      "startup_ms": 250,
+      "active_ms": 50,
+      "recovery_ms": 550,
+      "projectile_speed_mps": 60,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "mark",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "shock_line",
+      "name": "衝撃波",
+      "style_ids": [
+        "guardian",
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 26,
+      "power": 110,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "line",
+      "range_m": 20.0,
+      "radius_or_half_width_m": 1.2,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 100,
+      "recovery_ms": 650,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "original"
+    },
+    {
+      "id": "repel",
+      "name": "押し返し",
+      "style_ids": [
+        "guardian",
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 60,
+      "power": 120,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 4.0,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 100,
+      "recovery_ms": 850,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "push_m": 3.0
+    },
+    {
+      "id": "shield_strike",
+      "name": "盾打ち",
+      "style_ids": [
+        "guardian"
+      ],
+      "family_id": "line",
+      "pw_cost": 40,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 90.0,
+      "startup_ms": 330,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "stun",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "guard_stance",
+      "name": "盾構え",
+      "style_ids": [
+        "guardian"
+      ],
+      "family_id": "line",
+      "pw_cost": 40,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "self",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 0.0,
+      "startup_ms": 400,
+      "active_ms": 0,
+      "recovery_ms": 550,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "brace",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "searing_edge",
+      "name": "灼熱斬",
+      "style_ids": [
+        "guardian"
+      ],
+      "family_id": "line",
+      "pw_cost": 12,
+      "power": 120,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 80.0,
+      "startup_ms": 220,
+      "active_ms": 100,
+      "recovery_ms": 550,
+      "projectile_speed_mps": null,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "burn",
+          "magnitude": 30.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "shield_charge",
+      "name": "突破",
+      "style_ids": [
+        "guardian"
+      ],
+      "family_id": "line",
+      "pw_cost": 18,
+      "power": 120,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "dash",
+      "range_m": 8.0,
+      "radius_or_half_width_m": 1.4,
+      "angle_deg": 0.0,
+      "startup_ms": 250,
+      "active_ms": 100,
+      "recovery_ms": 700,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "knockdown",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "quake",
+      "name": "地鳴り",
+      "style_ids": [
+        "guardian"
+      ],
+      "family_id": "line",
+      "pw_cost": 36,
+      "power": 150,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 5.0,
+      "angle_deg": 0.0,
+      "startup_ms": 400,
+      "active_ms": 100,
+      "recovery_ms": 750,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "slow",
+          "magnitude": 0.25
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "axe_strike",
+      "name": "斧撃",
+      "style_ids": [
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 12,
+      "power": 170,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.5,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 80.0,
+      "startup_ms": 170,
+      "active_ms": 100,
+      "recovery_ms": 850,
+      "projectile_speed_mps": null,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "leap_strike",
+      "name": "跳躍斬",
+      "style_ids": [
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 28,
+      "power": 100,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "dash",
+      "range_m": 10.0,
+      "radius_or_half_width_m": 1.5,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 100,
+      "recovery_ms": 700,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "heavy_cleave",
+      "name": "重断撃",
+      "style_ids": [
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 34,
+      "power": 270,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.5,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 75.0,
+      "startup_ms": 330,
+      "active_ms": 100,
+      "recovery_ms": 1120,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "war_fury",
+      "name": "鬨の声",
+      "style_ids": [
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 40,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "self",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 0,
+      "recovery_ms": 650,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "rally",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "whirlwind",
+      "name": "旋斧",
+      "style_ids": [
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 32,
+      "power": 145,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 4.5,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "triple_cleave",
+      "name": "三連旋撃",
+      "style_ids": [
+        "vanguard"
+      ],
+      "family_id": "line",
+      "pw_cost": 60,
+      "power": 90,
+      "hit_count": 3,
+      "hit_interval_ms": 300,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 4.5,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 100,
+      "recovery_ms": 900,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "focus",
+      "name": "呼び水",
+      "style_ids": [
+        "pyromancer",
+        "frostbinder",
+        "stormcaller"
+      ],
+      "family_id": "caster",
+      "pw_cost": 20,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "self",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 0.0,
+      "startup_ms": 500,
+      "active_ms": 0,
+      "recovery_ms": 500,
+      "projectile_speed_mps": null,
+      "build_points": 0,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "prime": true
+    },
+    {
+      "id": "fire_bolt",
+      "name": "火弾",
+      "style_ids": [
+        "pyromancer"
+      ],
+      "family_id": "caster",
+      "pw_cost": 15,
+      "power": 135,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 22.0,
+      "radius_or_half_width_m": 0.6,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 50,
+      "recovery_ms": 550,
+      "projectile_speed_mps": 60,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "burn",
+          "magnitude": 25.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "fire"
+    },
+    {
+      "id": "fire_lance",
+      "name": "炎槍",
+      "style_ids": [
+        "pyromancer"
+      ],
+      "family_id": "caster",
+      "pw_cost": 36,
+      "power": 195,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 25.0,
+      "radius_or_half_width_m": 0.8,
+      "angle_deg": 0.0,
+      "startup_ms": 433,
+      "active_ms": 50,
+      "recovery_ms": 650,
+      "projectile_speed_mps": 60,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "burn",
+          "magnitude": 40.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "fire"
+    },
+    {
+      "id": "fire_burst",
+      "name": "火の雨",
+      "style_ids": [
+        "pyromancer"
+      ],
+      "family_id": "caster",
+      "pw_cost": 60,
+      "power": 125,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 45.0,
+      "radius_or_half_width_m": 6.0,
+      "angle_deg": 0.0,
+      "startup_ms": 550,
+      "active_ms": 100,
+      "recovery_ms": 900,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "burn",
+          "magnitude": 30.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "land_ms": 1600,
+      "element": "fire"
+    },
+    {
+      "id": "inferno",
+      "name": "灼熱波",
+      "style_ids": [
+        "pyromancer"
+      ],
+      "family_id": "caster",
+      "pw_cost": 76,
+      "power": 300,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 15.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 60.0,
+      "startup_ms": 550,
+      "active_ms": 100,
+      "recovery_ms": 1050,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "burn",
+          "magnitude": 45.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "fire"
+    },
+    {
+      "id": "fire_ring",
+      "name": "火輪",
+      "style_ids": [
+        "pyromancer"
+      ],
+      "family_id": "caster",
+      "pw_cost": 40,
+      "power": 130,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 4.5,
+      "angle_deg": 0.0,
+      "startup_ms": 420,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "burn",
+          "magnitude": 45.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "fire"
+    },
+    {
+      "id": "ice_bolt",
+      "name": "氷弾",
+      "style_ids": [
+        "frostbinder"
+      ],
+      "family_id": "caster",
+      "pw_cost": 14,
+      "power": 125,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 22.0,
+      "radius_or_half_width_m": 0.6,
+      "angle_deg": 0.0,
+      "startup_ms": 433,
+      "active_ms": 50,
+      "recovery_ms": 650,
+      "projectile_speed_mps": 60,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "chill",
+          "magnitude": 1.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "ice"
+    },
+    {
+      "id": "ice_spear",
+      "name": "氷槍",
+      "style_ids": [
+        "frostbinder"
+      ],
+      "family_id": "caster",
+      "pw_cost": 30,
+      "power": 135,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 24.0,
+      "radius_or_half_width_m": 0.8,
+      "angle_deg": 0.0,
+      "startup_ms": 430,
+      "active_ms": 50,
+      "recovery_ms": 650,
+      "projectile_speed_mps": 60,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "chill",
+          "magnitude": 2.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "ice"
+    },
+    {
+      "id": "frost_wave",
+      "name": "霜波",
+      "style_ids": [
+        "frostbinder"
+      ],
+      "family_id": "caster",
+      "pw_cost": 32,
+      "power": 90,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 5.0,
+      "angle_deg": 0.0,
+      "startup_ms": 400,
+      "active_ms": 100,
+      "recovery_ms": 750,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "knockdown",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "ice"
+    },
+    {
+      "id": "ice_field",
+      "name": "霜の帯",
+      "style_ids": [
+        "frostbinder"
+      ],
+      "family_id": "caster",
+      "pw_cost": 45,
+      "power": 90,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "line",
+      "range_m": 20.0,
+      "radius_or_half_width_m": 2.0,
+      "angle_deg": 0.0,
+      "startup_ms": 650,
+      "active_ms": 100,
+      "recovery_ms": 900,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "chill",
+          "magnitude": 2.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "ice"
+    },
+    {
+      "id": "ice_hail",
+      "name": "凍て霰",
+      "style_ids": [
+        "frostbinder"
+      ],
+      "family_id": "caster",
+      "pw_cost": 36,
+      "power": 135,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 45.0,
+      "radius_or_half_width_m": 5.5,
+      "angle_deg": 0.0,
+      "startup_ms": 550,
+      "active_ms": 100,
+      "recovery_ms": 900,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "chill",
+          "magnitude": 2.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war round 4 2026-12-08",
+      "land_ms": 1500,
+      "element": "ice"
+    },
+    {
+      "id": "brittle_ice",
+      "name": "氷の刻印",
+      "style_ids": [
+        "frostbinder"
+      ],
+      "family_id": "caster",
+      "pw_cost": 34,
+      "power": 115,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 22.0,
+      "radius_or_half_width_m": 0.7,
+      "angle_deg": 0.0,
+      "startup_ms": 450,
+      "active_ms": 50,
+      "recovery_ms": 650,
+      "projectile_speed_mps": 60,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "mark",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "ice"
+    },
+    {
+      "id": "lightning",
+      "name": "落雷",
+      "style_ids": [
+        "stormcaller"
+      ],
+      "family_id": "caster",
+      "pw_cost": 18,
+      "power": 140,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 23.0,
+      "radius_or_half_width_m": 1.5,
+      "angle_deg": 0.0,
+      "startup_ms": 517,
+      "active_ms": 50,
+      "recovery_ms": 600,
+      "projectile_speed_mps": null,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "static",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "lightning"
+    },
+    {
+      "id": "lightning_line",
+      "name": "雷閃",
+      "style_ids": [
+        "stormcaller"
+      ],
+      "family_id": "caster",
+      "pw_cost": 32,
+      "power": 178,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "line",
+      "range_m": 27.0,
+      "radius_or_half_width_m": 1.0,
+      "angle_deg": 0.0,
+      "startup_ms": 433,
+      "active_ms": 100,
+      "recovery_ms": 650,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "lightning"
+    },
+    {
+      "id": "thunder_push",
+      "name": "雷衝",
+      "style_ids": [
+        "stormcaller"
+      ],
+      "family_id": "caster",
+      "pw_cost": 33,
+      "power": 85,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 26.0,
+      "radius_or_half_width_m": 2.0,
+      "angle_deg": 0.0,
+      "startup_ms": 500,
+      "active_ms": 100,
+      "recovery_ms": 700,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "knockdown",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "lightning"
+    },
+    {
+      "id": "storm",
+      "name": "雷嵐",
+      "style_ids": [
+        "stormcaller"
+      ],
+      "family_id": "caster",
+      "pw_cost": 80,
+      "power": 72,
+      "hit_count": 3,
+      "hit_interval_ms": 300,
+      "geometry": "ground",
+      "range_m": 50.0,
+      "radius_or_half_width_m": 6.0,
+      "angle_deg": 0.0,
+      "startup_ms": 700,
+      "active_ms": 100,
+      "recovery_ms": 1000,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "land_ms": 1400,
+      "element": "lightning"
+    },
+    {
+      "id": "static_bind",
+      "name": "雷鎖",
+      "style_ids": [
+        "stormcaller"
+      ],
+      "family_id": "caster",
+      "pw_cost": 36,
+      "power": 165,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 24.0,
+      "radius_or_half_width_m": 0.8,
+      "angle_deg": 0.0,
+      "startup_ms": 430,
+      "active_ms": 50,
+      "recovery_ms": 650,
+      "projectile_speed_mps": 60,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "static",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "element": "lightning"
+    },
+    {
+      "id": "arrow_arc",
+      "name": "曲射",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 10,
+      "power": 85,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "arc",
+      "range_m": 30.0,
+      "radius_or_half_width_m": 1.0,
+      "angle_deg": 0.0,
+      "startup_ms": 220,
+      "active_ms": 50,
+      "recovery_ms": 450,
+      "projectile_speed_mps": 60,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "fire_arrow",
+      "name": "火矢",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 22,
+      "power": 80,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 32.0,
+      "radius_or_half_width_m": 0.5,
+      "angle_deg": 0.0,
+      "startup_ms": 270,
+      "active_ms": 50,
+      "recovery_ms": 500,
+      "projectile_speed_mps": 60,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "burn",
+          "magnitude": 22.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "arrow_rain",
+      "name": "一斉射",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 40,
+      "power": 120,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 50.0,
+      "radius_or_half_width_m": 6.0,
+      "angle_deg": 0.0,
+      "startup_ms": 500,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08",
+      "land_ms": 1400
+    },
+    {
+      "id": "poison_arrow",
+      "name": "毒矢",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 22,
+      "power": 80,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 30.0,
+      "radius_or_half_width_m": 0.5,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 50,
+      "recovery_ms": 550,
+      "projectile_speed_mps": 60,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "poison",
+          "magnitude": 30.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "slow_arrow",
+      "name": "絡め矢",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 18,
+      "power": 50,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 28.0,
+      "radius_or_half_width_m": 0.5,
+      "angle_deg": 0.0,
+      "startup_ms": 250,
+      "active_ms": 50,
+      "recovery_ms": 500,
+      "projectile_speed_mps": 60,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "snare",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "piercing_arrow",
+      "name": "貫通矢",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 24,
+      "power": 120,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "line",
+      "range_m": 34.0,
+      "radius_or_half_width_m": 0.8,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 100,
+      "recovery_ms": 550,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "longshot",
+      "name": "遠矢",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 15,
+      "power": 120,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 60.0,
+      "radius_or_half_width_m": 0.35,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 50,
+      "recovery_ms": 650,
+      "projectile_speed_mps": 60,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "mark",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "charged_arrow",
+      "name": "剛射",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 32,
+      "power": 250,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 30.0,
+      "radius_or_half_width_m": 0.6,
+      "angle_deg": 0.0,
+      "startup_ms": 500,
+      "active_ms": 50,
+      "recovery_ms": 800,
+      "projectile_speed_mps": 60,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "retreat_arrow",
+      "name": "退き矢",
+      "style_ids": [
+        "ranger"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 28,
+      "power": 125,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 20.0,
+      "radius_or_half_width_m": 0.6,
+      "angle_deg": 0.0,
+      "startup_ms": 250,
+      "active_ms": 50,
+      "recovery_ms": 650,
+      "projectile_speed_mps": 60,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "hide",
+      "name": "影",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 32,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "self",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 0.0,
+      "startup_ms": 400,
+      "active_ms": 0,
+      "recovery_ms": 500,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "stealth",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "leg_cut",
+      "name": "足払い",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 15,
+      "power": 65,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 80.0,
+      "startup_ms": 200,
+      "active_ms": 100,
+      "recovery_ms": 500,
+      "projectile_speed_mps": null,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "knockdown",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "armor_cut",
+      "name": "刻み",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 14,
+      "power": 100,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 80.0,
+      "startup_ms": 220,
+      "active_ms": 100,
+      "recovery_ms": 550,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "mark",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "arm_cut",
+      "name": "封じ打ち",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 16,
+      "power": 90,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 80.0,
+      "startup_ms": 330,
+      "active_ms": 100,
+      "recovery_ms": 600,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "disarm",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "power_cut",
+      "name": "影渡り",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 18,
+      "power": 70,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "dash",
+      "range_m": 12.0,
+      "radius_or_half_width_m": 1.0,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 100,
+      "recovery_ms": 600,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "poison_cloud",
+      "name": "毒霧",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 20,
+      "power": 10,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 5.0,
+      "radius_or_half_width_m": 3.0,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 100,
+      "recovery_ms": 650,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "poison",
+          "magnitude": 25.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "blind_cloud",
+      "name": "煙幕",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 32,
+      "power": 60,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 5.0,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "slow",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "venom_dash",
+      "name": "毒刃跳躍",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 18,
+      "power": 100,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "dash",
+      "range_m": 7.0,
+      "radius_or_half_width_m": 1.0,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 100,
+      "recovery_ms": 650,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "poison",
+          "magnitude": 35.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "original"
+    },
+    {
+      "id": "ambush",
+      "name": "急襲",
+      "style_ids": [
+        "infiltrator"
+      ],
+      "family_id": "skirmish",
+      "pw_cost": 84,
+      "power": 260,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 3.0,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 70.0,
+      "startup_ms": 450,
+      "active_ms": 100,
+      "recovery_ms": 1000,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "mark",
+          "magnitude": 0.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "mass-war kit 2026-12-08"
+    },
+    {
+      "id": "basic_staff",
+      "name": "杖打ち",
+      "style_ids": [
+        "mender"
+      ],
+      "family_id": "caster",
+      "pw_cost": 0,
+      "power": 70,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "cone",
+      "range_m": 2.8,
+      "radius_or_half_width_m": 0.0,
+      "angle_deg": 75.0,
+      "startup_ms": 220,
+      "active_ms": 100,
+      "recovery_ms": 480,
+      "projectile_speed_mps": null,
+      "build_points": 0,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "healer 2026-12-09"
+    },
+    {
+      "id": "light_bolt",
+      "name": "光弾",
+      "style_ids": [
+        "mender"
+      ],
+      "family_id": "caster",
+      "pw_cost": 8,
+      "power": 85,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "projectile",
+      "range_m": 24.0,
+      "radius_or_half_width_m": 0.5,
+      "angle_deg": 0.0,
+      "startup_ms": 320,
+      "active_ms": 50,
+      "recovery_ms": 480,
+      "projectile_speed_mps": 55,
+      "build_points": 1,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "healer 2026-12-09"
+    },
+    {
+      "id": "mend",
+      "name": "癒しの光",
+      "style_ids": [
+        "mender"
+      ],
+      "family_id": "caster",
+      "pw_cost": 22,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 25.0,
+      "radius_or_half_width_m": 2.5,
+      "angle_deg": 0.0,
+      "startup_ms": 350,
+      "active_ms": 50,
+      "recovery_ms": 450,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "healer 2026-12-09",
+      "ally": true,
+      "heal": 230,
+      "pick": true
+    },
+    {
+      "id": "spring",
+      "name": "癒しの泉",
+      "style_ids": [
+        "mender"
+      ],
+      "family_id": "caster",
+      "pw_cost": 45,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 25.0,
+      "radius_or_half_width_m": 6.0,
+      "angle_deg": 0.0,
+      "startup_ms": 600,
+      "active_ms": 100,
+      "recovery_ms": 700,
+      "projectile_speed_mps": null,
+      "build_points": 3,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "healer 2026-12-09",
+      "ally": true,
+      "heal": 55,
+      "zone_ticks": 6,
+      "zone_tick_ms": 1000
+    },
+    {
+      "id": "aegis",
+      "name": "加護",
+      "style_ids": [
+        "mender"
+      ],
+      "family_id": "caster",
+      "pw_cost": 30,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "ground",
+      "range_m": 25.0,
+      "radius_or_half_width_m": 2.5,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 50,
+      "recovery_ms": 450,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "aegis",
+          "magnitude": 220.0
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "healer 2026-12-09",
+      "ally": true,
+      "pick": true
+    },
+    {
+      "id": "purify",
+      "name": "清め",
+      "style_ids": [
+        "mender"
+      ],
+      "family_id": "caster",
+      "pw_cost": 25,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 10.0,
+      "angle_deg": 0.0,
+      "startup_ms": 250,
+      "active_ms": 100,
+      "recovery_ms": 500,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "healer 2026-12-09",
+      "ally": true,
+      "cleanse": 1
+    },
+    {
+      "id": "tailwind",
+      "name": "追い風",
+      "style_ids": [
+        "mender"
+      ],
+      "family_id": "caster",
+      "pw_cost": 25,
+      "power": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 8.0,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 100,
+      "recovery_ms": 500,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [
+        {
+          "status_id": "haste",
+          "magnitude": 0.25
+        }
+      ],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0,
+        "summon": 0
+      },
+      "enabled": true,
+      "provenance": "healer 2026-12-09",
+      "ally": true
+    },
+    {
+      "id": "light_ring",
+      "name": "光の環",
+      "style_ids": [
+        "mender"
+      ],
+      "family_id": "caster",
+      "pw_cost": 30,
+      "power": 50,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "geometry": "circle",
+      "range_m": 0.0,
+      "radius_or_half_width_m": 4.0,
+      "angle_deg": 0.0,
+      "startup_ms": 300,
+      "active_ms": 100,
+      "recovery_ms": 650,
+      "projectile_speed_mps": null,
+      "build_points": 2,
+      "required_effect": null,
+      "effects": [],
+      "target_multipliers": {
+        "infantry": 1,
+        "building": 0.35,
+        "summon": 0.5
+      },
+      "enabled": true,
+      "provenance": "healer 2026-12-09",
+      "push_m": 3.0
+    }
+  ],
+  "loadouts": [
+    {
+      "style_id": "guardian",
+      "skill_ids": [
+        "basic_melee",
+        "resolve",
+        "wind_cut",
+        "shield_strike",
+        "guard_stance",
+        "searing_edge",
+        "shield_charge",
+        "quake"
+      ]
+    },
+    {
+      "style_id": "vanguard",
+      "skill_ids": [
+        "basic_melee",
+        "resolve",
+        "wind_cut",
+        "axe_strike",
+        "leap_strike",
+        "heavy_cleave",
+        "whirlwind",
+        "triple_cleave"
+      ]
+    },
+    {
+      "style_id": "pyromancer",
+      "skill_ids": [
+        "basic_magic",
+        "focus",
+        "fire_bolt",
+        "fire_lance",
+        "fire_burst",
+        "inferno",
+        "fire_ring"
+      ]
+    },
+    {
+      "style_id": "frostbinder",
+      "skill_ids": [
+        "basic_magic",
+        "focus",
+        "ice_bolt",
+        "ice_spear",
+        "frost_wave",
+        "ice_field",
+        "brittle_ice",
+        "ice_hail"
+      ]
+    },
+    {
+      "style_id": "stormcaller",
+      "skill_ids": [
+        "basic_magic",
+        "focus",
+        "lightning",
+        "lightning_line",
+        "thunder_push",
+        "storm",
+        "static_bind"
+      ]
+    },
+    {
+      "style_id": "ranger",
+      "skill_ids": [
+        "basic_bow",
+        "arrow_arc",
+        "fire_arrow",
+        "arrow_rain",
+        "poison_arrow",
+        "slow_arrow",
+        "piercing_arrow",
+        "longshot"
+      ]
+    },
+    {
+      "style_id": "infiltrator",
+      "skill_ids": [
+        "basic_melee",
+        "hide",
+        "leg_cut",
+        "armor_cut",
+        "arm_cut",
+        "power_cut",
+        "poison_cloud",
+        "ambush"
+      ]
+    },
+    {
+      "style_id": "mender",
+      "skill_ids": [
+        "basic_staff",
+        "light_bolt",
+        "mend",
+        "spring",
+        "aegis",
+        "purify",
+        "tailwind",
+        "light_ring"
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "territory_tower",
+      "name": "領域塔",
+      "crystal_cost": 15,
+      "hp": 13000,
+      "build_sec": 30,
+      "cap_by_mode": {
+        "war_5": 4,
+        "war_15": 10,
+        "war_30": 18,
+        "war_50": 25,
+        "war_100": 45
+      },
+      "territory_radius_blocks": 1.25,
+      "radar_radius_blocks": 1.5,
+      "placement_rule": "own_exclusive",
+      "destruction_weight": 1,
+      "rebuildable": true,
+      "phase": "MVP",
+      "enabled": true,
+      "provenance": "新作暫定値",
+      "max_per_player_per_war": null
+    },
+    {
+      "id": "frontier_tower",
+      "name": "前線塔",
+      "crystal_cost": 11,
+      "hp": 3800,
+      "build_sec": 15,
+      "cap_by_mode": {
+        "war_5": 2,
+        "war_15": 3,
+        "war_30": 4,
+        "war_50": 5,
+        "war_100": 8
+      },
+      "territory_radius_blocks": 0.8,
+      "radar_radius_blocks": 1,
+      "placement_rule": "own_including_overlap",
+      "destruction_weight": 0.3,
+      "rebuildable": true,
+      "phase": "MVP",
+      "enabled": true,
+      "provenance": "新作暫定値",
+      "max_per_player_per_war": null
+    },
+    {
+      "id": "guard_tower",
+      "name": "防衛塔",
+      "crystal_cost": 18,
+      "hp": 8000,
+      "build_sec": 40,
+      "cap_by_mode": {
+        "war_5": 2,
+        "war_15": 6,
+        "war_30": 9,
+        "war_50": 12,
+        "war_100": 20
+      },
+      "territory_radius_blocks": 0,
+      "radar_radius_blocks": 0.5,
+      "placement_rule": "own_exclusive",
+      "destruction_weight": 0.5,
+      "rebuildable": true,
+      "phase": "MVP",
+      "enabled": true,
+      "provenance": "新作暫定値",
+      "max_per_player_per_war": null
+    },
+    {
+      "id": "siege_foundry",
+      "name": "攻城祭壇",
+      "crystal_cost": 20,
+      "hp": 8000,
+      "build_sec": 60,
+      "cap_by_mode": {
+        "war_5": 1,
+        "war_15": 1,
+        "war_30": 1,
+        "war_50": 1,
+        "war_100": 2
+      },
+      "territory_radius_blocks": 0,
+      "radar_radius_blocks": 0.5,
+      "placement_rule": "own_exclusive",
+      "destruction_weight": 0.5,
+      "rebuildable": true,
+      "phase": "MVP",
+      "enabled": true,
+      "provenance": "新作暫定値",
+      "max_per_player_per_war": null
+    },
+    {
+      "id": "spirit_gate",
+      "name": "魔霊門",
+      "crystal_cost": 20,
+      "hp": 7000,
+      "build_sec": 60,
+      "cap_by_mode": {
+        "war_5": 1,
+        "war_15": 1,
+        "war_30": 1,
+        "war_50": 1,
+        "war_100": 2
+      },
+      "territory_radius_blocks": 0,
+      "radar_radius_blocks": 0.5,
+      "placement_rule": "base_only",
+      "destruction_weight": 0.5,
+      "rebuildable": false,
+      "phase": "MVP",
+      "enabled": true,
+      "provenance": "新作暫定値",
+      "max_per_player_per_war": null
+    },
+    {
+      "id": "wall",
+      "name": "防壁",
+      "crystal_cost": 30,
+      "hp": 20000,
+      "build_sec": 60,
+      "cap_by_mode": {
+        "war_5": 1,
+        "war_15": 2,
+        "war_30": 3,
+        "war_50": 3,
+        "war_100": 5
+      },
+      "territory_radius_blocks": 0,
+      "radar_radius_blocks": 0,
+      "placement_rule": "own_including_overlap",
+      "destruction_weight": 1,
+      "rebuildable": true,
+      "phase": "MVP",
+      "enabled": true,
+      "provenance": "新作暫定値",
+      "max_per_player_per_war": null
+    },
+    {
+      "id": "scaffold",
+      "name": "足場",
+      "crystal_cost": 0,
+      "hp": 1000,
+      "build_sec": 10,
+      "cap_by_mode": {
+        "war_5": 5,
+        "war_15": 15,
+        "war_30": 30,
+        "war_50": 50,
+        "war_100": 100
+      },
+      "territory_radius_blocks": 0,
+      "radar_radius_blocks": 0.25,
+      "placement_rule": "any",
+      "destruction_weight": 0,
+      "rebuildable": false,
+      "phase": "MVP",
+      "enabled": true,
+      "provenance": "新作暫定値",
+      "max_per_player_per_war": 1
+    },
+    {
+      "id": "jammer",
+      "name": "遮蔽塔",
+      "crystal_cost": 12,
+      "hp": 1000,
+      "build_sec": 15,
+      "cap_by_mode": {
+        "war_5": 1,
+        "war_15": 2,
+        "war_30": 2,
+        "war_50": 3,
+        "war_100": 5
+      },
+      "territory_radius_blocks": 0,
+      "radar_radius_blocks": 0,
+      "placement_rule": "own_including_overlap",
+      "destruction_weight": 0,
+      "rebuildable": true,
+      "phase": "post_MVP",
+      "enabled": false,
+      "provenance": "新作暫定値",
+      "max_per_player_per_war": null
+    }
+  ],
+  "mode_overrides": [
+    {
+      "mode_id": "war_5",
+      "mining_interval_multiplier": 0.6,
+      "building_cost_multiplier": 0.65,
+      "building_hp_multiplier": 0.5,
+      "building_time_multiplier": 0.5,
+      "summon_cost_multiplier": 0.65,
+      "summon_hp_multiplier": 0.65,
+      "item_budget": 60
+    },
+    {
+      "mode_id": "war_15",
+      "mining_interval_multiplier": 0.8,
+      "building_cost_multiplier": 0.85,
+      "building_hp_multiplier": 0.75,
+      "building_time_multiplier": 0.75,
+      "summon_cost_multiplier": 0.85,
+      "summon_hp_multiplier": 0.85,
+      "item_budget": 100
+    },
+    {
+      "mode_id": "war_30",
+      "mining_interval_multiplier": 0.9,
+      "building_cost_multiplier": 0.92,
+      "building_hp_multiplier": 0.88,
+      "building_time_multiplier": 0.88,
+      "summon_cost_multiplier": 0.92,
+      "summon_hp_multiplier": 0.92,
+      "item_budget": 125
+    },
+    {
+      "mode_id": "war_50",
+      "mining_interval_multiplier": 1,
+      "building_cost_multiplier": 1,
+      "building_hp_multiplier": 1,
+      "building_time_multiplier": 1,
+      "summon_cost_multiplier": 1,
+      "summon_hp_multiplier": 1,
+      "item_budget": 150
+    },
+    {
+      "mode_id": "war_100",
+      "mining_interval_multiplier": 1,
+      "building_cost_multiplier": 1,
+      "building_hp_multiplier": 1,
+      "building_time_multiplier": 1,
+      "summon_cost_multiplier": 1,
+      "summon_hp_multiplier": 1,
+      "item_budget": 150
+    }
+  ],
+  "summons": [
+    {
+      "id": "cavalier",
+      "name": "霊騎兵",
+      "crystal_cost": 25,
+      "hp": 4200,
+      "pw": 100,
+      "speed_multiplier": 2.35,
+      "required_building": "base",
+      "type_cap": null,
+      "enabled": true,
+      "role": "対召喚・輸送",
+      "can_trade": true,
+      "can_build": true,
+      "provenance": "新作暫定値"
+    },
+    {
+      "id": "siege_beast",
+      "name": "攻城獣",
+      "crystal_cost": 30,
+      "hp": 7000,
+      "pw": 100,
+      "speed_multiplier": 0.55,
+      "required_building": "siege_foundry",
+      "type_cap": null,
+      "enabled": true,
+      "role": "対建築",
+      "can_trade": false,
+      "can_build": false,
+      "provenance": "新作暫定値"
+    },
+    {
+      "id": "war_spirit",
+      "name": "戦霊",
+      "crystal_cost": 50,
+      "hp": 4800,
+      "pw": 100,
+      "speed_multiplier": 1,
+      "required_building": "spirit_gate",
+      "type_cap": 1,
+      "enabled": true,
+      "role": "対歩兵",
+      "can_trade": false,
+      "can_build": false,
+      "provenance": "新作暫定値"
+    },
+    {
+      "id": "transport",
+      "name": "輸送車",
+      "crystal_cost": 20,
+      "hp": 2000,
+      "pw": 100,
+      "speed_multiplier": 3,
+      "required_building": "base",
+      "type_cap": 4,
+      "enabled": false,
+      "role": "兵員輸送",
+      "can_trade": false,
+      "can_build": false,
+      "provenance": "新作暫定値"
+    },
+    {
+      "id": "breach_beast",
+      "name": "破城魔獣",
+      "crystal_cost": 40,
+      "hp": 4300,
+      "pw": 100,
+      "speed_multiplier": 1,
+      "required_building": "base",
+      "type_cap": 1,
+      "enabled": false,
+      "role": "逆転",
+      "can_trade": false,
+      "can_build": false,
+      "provenance": "新作暫定値"
+    },
+    {
+      "id": "sky_drake",
+      "name": "飛竜",
+      "crystal_cost": null,
+      "hp": 8000,
+      "pw": 100,
+      "speed_multiplier": 2.35,
+      "required_building": "base",
+      "type_cap": 3,
+      "enabled": false,
+      "role": "劣勢支援",
+      "can_trade": false,
+      "can_build": false,
+      "provenance": "新作暫定値"
+    },
+    {
+      "id": "ward_spirit",
+      "name": "守護霊",
+      "crystal_cost": 35,
+      "hp": 3000,
+      "pw": 100,
+      "speed_multiplier": 1,
+      "required_building": "base",
+      "type_cap": 1,
+      "enabled": false,
+      "role": "支援",
+      "can_trade": false,
+      "can_build": false,
+      "provenance": "新作暫定値"
+    },
+    {
+      "id": "ward_eye",
+      "name": "防衛眼",
+      "crystal_cost": 20,
+      "hp": 4200,
+      "pw": 100,
+      "speed_multiplier": 0.8,
+      "required_building": "base",
+      "type_cap": 1,
+      "enabled": false,
+      "role": "防衛",
+      "can_trade": false,
+      "can_build": false,
+      "provenance": "新作暫定値"
+    }
+  ],
+  "summon_skills": [
+    {
+      "id": "lance_jab",
+      "summon_id": "cavalier",
+      "name": "騎槍突き",
+      "pw_cost": 8,
+      "power": 210,
+      "geometry": "cone",
+      "range_m": 4,
+      "range_blocks": null,
+      "radius_or_half_width_m": 0,
+      "angle_deg": 75,
+      "infantry_multiplier": 0.05,
+      "building_multiplier": 0.05,
+      "summon_multiplier": 1,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "startup_ms": 450,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "effect_id": null,
+      "effect_magnitude": 0,
+      "channel_drain_pw": 0,
+      "channel_tick_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "lance_thrust",
+      "summon_id": "cavalier",
+      "name": "騎槍貫通",
+      "pw_cost": 24,
+      "power": 450,
+      "geometry": "line",
+      "range_m": 12,
+      "range_blocks": null,
+      "radius_or_half_width_m": 1.1,
+      "angle_deg": 0,
+      "infantry_multiplier": 0.05,
+      "building_multiplier": 0.05,
+      "summon_multiplier": 1,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "startup_ms": 450,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "effect_id": null,
+      "effect_magnitude": 0,
+      "channel_drain_pw": 0,
+      "channel_tick_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "resist",
+      "summon_id": "cavalier",
+      "name": "騎兵の抵抗",
+      "pw_cost": 30,
+      "power": 0,
+      "geometry": "self",
+      "range_m": 0,
+      "range_blocks": null,
+      "radius_or_half_width_m": 0,
+      "angle_deg": 0,
+      "infantry_multiplier": 0,
+      "building_multiplier": 0,
+      "summon_multiplier": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "startup_ms": 450,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "effect_id": "summon_resist",
+      "effect_magnitude": 0,
+      "channel_drain_pw": 0,
+      "channel_tick_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "stomp",
+      "summon_id": "siege_beast",
+      "name": "衝脚",
+      "pw_cost": 25,
+      "power": 80,
+      "geometry": "circle",
+      "range_m": 0,
+      "range_blocks": null,
+      "radius_or_half_width_m": 4,
+      "angle_deg": 0,
+      "infantry_multiplier": 1,
+      "building_multiplier": 0,
+      "summon_multiplier": 0.1,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "startup_ms": 450,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "effect_id": "knockdown",
+      "effect_magnitude": 0,
+      "channel_drain_pw": 0,
+      "channel_tick_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "cannon",
+      "summon_id": "siege_beast",
+      "name": "攻城砲",
+      "pw_cost": 33,
+      "power": 540,
+      "geometry": "arc",
+      "range_m": null,
+      "range_blocks": 1.25,
+      "radius_or_half_width_m": 3,
+      "angle_deg": 0,
+      "infantry_multiplier": 0.06,
+      "building_multiplier": 1,
+      "summon_multiplier": 0.1,
+      "hit_count": 2,
+      "hit_interval_ms": 350,
+      "startup_ms": 900,
+      "active_ms": 100,
+      "recovery_ms": 1400,
+      "effect_id": null,
+      "effect_magnitude": 0,
+      "channel_drain_pw": 0,
+      "channel_tick_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "sickle",
+      "summon_id": "war_spirit",
+      "name": "霊刃",
+      "pw_cost": 18,
+      "power": 180,
+      "geometry": "cone",
+      "range_m": 5,
+      "range_blocks": null,
+      "radius_or_half_width_m": 0,
+      "angle_deg": 100,
+      "infantry_multiplier": 1,
+      "building_multiplier": 0.03,
+      "summon_multiplier": 0.1,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "startup_ms": 450,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "effect_id": null,
+      "effect_magnitude": 0,
+      "channel_drain_pw": 0,
+      "channel_tick_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "ice_chain",
+      "summon_id": "war_spirit",
+      "name": "冷気縛り",
+      "pw_cost": 14,
+      "power": 115,
+      "geometry": "projectile",
+      "range_m": 25,
+      "range_blocks": null,
+      "radius_or_half_width_m": 0.8,
+      "angle_deg": 0,
+      "infantry_multiplier": 1,
+      "building_multiplier": 0.02,
+      "summon_multiplier": 0.1,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "startup_ms": 450,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "effect_id": "slow",
+      "effect_magnitude": 0.3,
+      "channel_drain_pw": 0,
+      "channel_tick_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "dark_aura",
+      "summon_id": "war_spirit",
+      "name": "闇の波動",
+      "pw_cost": 10,
+      "power": 0,
+      "geometry": "circle",
+      "range_m": 0,
+      "range_blocks": null,
+      "radius_or_half_width_m": 8,
+      "angle_deg": 0,
+      "infantry_multiplier": 1,
+      "building_multiplier": 0,
+      "summon_multiplier": 0,
+      "hit_count": 1,
+      "hit_interval_ms": 0,
+      "startup_ms": 450,
+      "active_ms": 100,
+      "recovery_ms": 800,
+      "effect_id": "slow",
+      "effect_magnitude": 0.0,
+      "channel_drain_pw": 9,
+      "channel_tick_ms": 3000,
+      "enabled": true
+    }
+  ],
+  "items": [
+    {
+      "id": "bread",
+      "name": "携帯食",
+      "cost": 2,
+      "resource": "HP",
+      "total": 50,
+      "tick_amount": 50,
+      "tick_interval_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "meal",
+      "name": "保存食",
+      "cost": 5,
+      "resource": "HP",
+      "total": 150,
+      "tick_amount": 150,
+      "tick_interval_ms": 0,
+      "enabled": true
+    },
+    {
+      "id": "regen",
+      "name": "回復薬",
+      "cost": 5,
+      "resource": "HP",
+      "total": 320,
+      "tick_amount": 40,
+      "tick_interval_ms": 1500,
+      "enabled": true
+    },
+    {
+      "id": "high_regen",
+      "name": "上級回復薬",
+      "cost": 6,
+      "resource": "HP",
+      "total": 480,
+      "tick_amount": 48,
+      "tick_interval_ms": 1500,
+      "enabled": true
+    },
+    {
+      "id": "pw_potion",
+      "name": "魔力薬",
+      "cost": 4,
+      "resource": "PW",
+      "total": 100,
+      "tick_amount": 20,
+      "tick_interval_ms": 1500,
+      "enabled": true
+    },
+    {
+      "id": "high_pw",
+      "name": "上級魔力薬",
+      "cost": 6,
+      "resource": "PW",
+      "total": 150,
+      "tick_amount": 30,
+      "tick_interval_ms": 1500,
+      "enabled": true
+    }
+  ],
+  "maps": [
+    {
+      "id": "twin_river_5",
+      "terrain_id": "twin_river_5",
+      "name": "双河平原",
+      "mode_id": "war_5",
+      "size_m": 250,
+      "description": "二つの渡河ルート、中央資源",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 30.0,
+          "z_m": 125.0
+        },
+        {
+          "team": "B",
+          "x_m": 220.0,
+          "z_m": 125.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 47.5,
+          "z_m": 100.0,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 202.5,
+          "z_m": 150.0,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 125.0,
+          "z_m": 125.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "twin_river_15",
+      "terrain_id": "twin_river_15",
+      "name": "双河平原",
+      "mode_id": "war_15",
+      "size_m": 450,
+      "description": "二つの渡河ルート、中央資源",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 54.0,
+          "z_m": 225.0
+        },
+        {
+          "team": "B",
+          "x_m": 396.0,
+          "z_m": 225.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 85.5,
+          "z_m": 180.0,
+          "reserve": 350
+        },
+        {
+          "id": "c2",
+          "x_m": 364.5,
+          "z_m": 270.0,
+          "reserve": 350
+        },
+        {
+          "id": "c3",
+          "x_m": 225.0,
+          "z_m": 225.0,
+          "reserve": 273
+        },
+        {
+          "id": "c4",
+          "x_m": 99.0,
+          "z_m": 360.0,
+          "reserve": 273
+        },
+        {
+          "id": "c5",
+          "x_m": 351.0,
+          "z_m": 90.0,
+          "reserve": 273
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "twin_river_50",
+      "terrain_id": "twin_river_50",
+      "name": "双河平原",
+      "mode_id": "war_50",
+      "size_m": 800,
+      "description": "二つの渡河ルート、中央資源",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 96.0,
+          "z_m": 400.0
+        },
+        {
+          "team": "B",
+          "x_m": 704.0,
+          "z_m": 400.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 152.0,
+          "z_m": 320.0,
+          "reserve": 900
+        },
+        {
+          "id": "c2",
+          "x_m": 648.0,
+          "z_m": 480.0,
+          "reserve": 900
+        },
+        {
+          "id": "c3",
+          "x_m": 400.0,
+          "z_m": 400.0,
+          "reserve": 702
+        },
+        {
+          "id": "c4",
+          "x_m": 176.0,
+          "z_m": 640.0,
+          "reserve": 702
+        },
+        {
+          "id": "c5",
+          "x_m": 624.0,
+          "z_m": 160.0,
+          "reserve": 702
+        }
+      ],
+      "enabled": false,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "crater_5",
+      "terrain_id": "crater_5",
+      "name": "星落ちの盆地",
+      "mode_id": "war_5",
+      "size_m": 250,
+      "description": "中央の盆地を迂回する二極戦線",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 30.0,
+          "z_m": 125.0
+        },
+        {
+          "team": "B",
+          "x_m": 220.0,
+          "z_m": 125.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 45.0,
+          "z_m": 137.5,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 205.0,
+          "z_m": 112.5,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 125.0,
+          "z_m": 125.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": false,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "crater_15",
+      "terrain_id": "crater_15",
+      "name": "星落ちの盆地",
+      "mode_id": "war_15",
+      "size_m": 450,
+      "description": "中央の盆地を迂回する二極戦線",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 54.0,
+          "z_m": 225.0
+        },
+        {
+          "team": "B",
+          "x_m": 396.0,
+          "z_m": 225.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 81.0,
+          "z_m": 247.5,
+          "reserve": 350
+        },
+        {
+          "id": "c2",
+          "x_m": 369.0,
+          "z_m": 202.5,
+          "reserve": 350
+        },
+        {
+          "id": "c3",
+          "x_m": 225.0,
+          "z_m": 225.0,
+          "reserve": 273
+        },
+        {
+          "id": "c4",
+          "x_m": 157.5,
+          "z_m": 63.0,
+          "reserve": 273
+        },
+        {
+          "id": "c5",
+          "x_m": 292.5,
+          "z_m": 387.0,
+          "reserve": 273
+        }
+      ],
+      "enabled": false,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "crater_50",
+      "terrain_id": "crater_50",
+      "name": "星落ちの盆地",
+      "mode_id": "war_50",
+      "size_m": 800,
+      "description": "中央の盆地を迂回する二極戦線",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 96.0,
+          "z_m": 400.0
+        },
+        {
+          "team": "B",
+          "x_m": 704.0,
+          "z_m": 400.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 144.0,
+          "z_m": 440.0,
+          "reserve": 900
+        },
+        {
+          "id": "c2",
+          "x_m": 656.0,
+          "z_m": 360.0,
+          "reserve": 900
+        },
+        {
+          "id": "c3",
+          "x_m": 400.0,
+          "z_m": 400.0,
+          "reserve": 702
+        },
+        {
+          "id": "c4",
+          "x_m": 280.0,
+          "z_m": 112.0,
+          "reserve": 702
+        },
+        {
+          "id": "c5",
+          "x_m": 520.0,
+          "z_m": 688.0,
+          "reserve": 702
+        }
+      ],
+      "enabled": false,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "ruins_5",
+      "terrain_id": "ruins_5",
+      "name": "灰燼の旧王都",
+      "mode_id": "war_5",
+      "size_m": 250,
+      "description": "市街地、広場、側道",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 30.0,
+          "z_m": 125.0
+        },
+        {
+          "team": "B",
+          "x_m": 220.0,
+          "z_m": 125.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 45.0,
+          "z_m": 95.0,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 205.0,
+          "z_m": 155.0,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 125.0,
+          "z_m": 125.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": false,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "ruins_15",
+      "terrain_id": "ruins_15",
+      "name": "灰燼の旧王都",
+      "mode_id": "war_15",
+      "size_m": 450,
+      "description": "市街地、広場、側道",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 54.0,
+          "z_m": 225.0
+        },
+        {
+          "team": "B",
+          "x_m": 396.0,
+          "z_m": 225.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 81.0,
+          "z_m": 171.0,
+          "reserve": 350
+        },
+        {
+          "id": "c2",
+          "x_m": 369.0,
+          "z_m": 279.0,
+          "reserve": 350
+        },
+        {
+          "id": "c3",
+          "x_m": 225.0,
+          "z_m": 225.0,
+          "reserve": 273
+        },
+        {
+          "id": "c4",
+          "x_m": 135.0,
+          "z_m": 373.5,
+          "reserve": 273
+        },
+        {
+          "id": "c5",
+          "x_m": 315.0,
+          "z_m": 76.5,
+          "reserve": 273
+        }
+      ],
+      "enabled": false,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "ruins_50",
+      "terrain_id": "ruins_50",
+      "name": "灰燼の旧王都",
+      "mode_id": "war_50",
+      "size_m": 800,
+      "description": "市街地、広場、側道",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 96.0,
+          "z_m": 400.0
+        },
+        {
+          "team": "B",
+          "x_m": 704.0,
+          "z_m": 400.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 144.0,
+          "z_m": 304.0,
+          "reserve": 900
+        },
+        {
+          "id": "c2",
+          "x_m": 656.0,
+          "z_m": 496.0,
+          "reserve": 900
+        },
+        {
+          "id": "c3",
+          "x_m": 400.0,
+          "z_m": 400.0,
+          "reserve": 702
+        },
+        {
+          "id": "c4",
+          "x_m": 240.0,
+          "z_m": 664.0,
+          "reserve": 702
+        },
+        {
+          "id": "c5",
+          "x_m": 560.0,
+          "z_m": 136.0,
+          "reserve": 702
+        }
+      ],
+      "enabled": false,
+      "geometry_status": "not_created"
+    },
+    {
+      "id": "shoro_15",
+      "terrain_id": "shoro_15",
+      "name": "崩れ鐘楼の砦",
+      "mode_id": "war_15",
+      "size_m": 450,
+      "description": "中央の砦跡に鐘楼、二本の谷川、北の高橋と南の渡り",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 50.0,
+          "z_m": 225.0
+        },
+        {
+          "team": "B",
+          "x_m": 400.0,
+          "z_m": 225.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 102.0,
+          "z_m": 185.0,
+          "reserve": 350
+        },
+        {
+          "id": "c2",
+          "x_m": 348.0,
+          "z_m": 265.0,
+          "reserve": 350
+        },
+        {
+          "id": "c3",
+          "x_m": 225.0,
+          "z_m": 225.0,
+          "reserve": 273
+        },
+        {
+          "id": "c4",
+          "x_m": 179.0,
+          "z_m": 372.0,
+          "reserve": 273
+        },
+        {
+          "id": "c5",
+          "x_m": 271.0,
+          "z_m": 78.0,
+          "reserve": 273
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "kirinuma_5",
+      "terrain_id": "kirinuma_5",
+      "name": "霧の渡し沼",
+      "mode_id": "war_5",
+      "size_m": 250,
+      "description": "崖上の陣から霧の沼へ。渡し場と板橋、中洲の古塔",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 28.0,
+          "z_m": 125.0
+        },
+        {
+          "team": "B",
+          "x_m": 222.0,
+          "z_m": 125.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 63.0,
+          "z_m": 115.0,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 187.0,
+          "z_m": 135.0,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 125.0,
+          "z_m": 125.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "shirakaba_5",
+      "terrain_id": "shirakaba_5",
+      "name": "白樺の谷底",
+      "mode_id": "war_5",
+      "size_m": 250,
+      "description": "白樺の肩から谷底の湖へ。北と南に高橋、中洲の白樺",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 30.0,
+          "z_m": 125.0
+        },
+        {
+          "team": "B",
+          "x_m": 220.0,
+          "z_m": 125.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 62.0,
+          "z_m": 100.0,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 188.0,
+          "z_m": 150.0,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 125.0,
+          "z_m": 125.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "hoshimi_5",
+      "terrain_id": "hoshimi_5",
+      "name": "星見の高台",
+      "mode_id": "war_5",
+      "size_m": 250,
+      "description": "三段の段丘をのぼる中原。頂の星の環、両翼に星の井戸",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 26.0,
+          "z_m": 125.0
+        },
+        {
+          "team": "B",
+          "x_m": 224.0,
+          "z_m": 125.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 62.0,
+          "z_m": 140.0,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 188.0,
+          "z_m": 110.0,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 125.0,
+          "z_m": 125.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "akatsuchi_5",
+      "terrain_id": "akatsuchi_5",
+      "name": "赤崖の切り通し",
+      "mode_id": "war_5",
+      "size_m": 250,
+      "description": "赤い尾根を貫く切り通しと高橋、北と南の峠道",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 30.0,
+          "z_m": 125.0
+        },
+        {
+          "team": "B",
+          "x_m": 220.0,
+          "z_m": 125.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 66.0,
+          "z_m": 88.0,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 184.0,
+          "z_m": 162.0,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 125.0,
+          "z_m": 125.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "yakeishi_5",
+      "terrain_id": "yakeishi_5",
+      "name": "焼け石の大段",
+      "mode_id": "war_5",
+      "size_m": 250,
+      "description": "干上がった湖へ段々に下る石の円形段丘。ジグザグの石段",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 26.0,
+          "z_m": 125.0
+        },
+        {
+          "team": "B",
+          "x_m": 224.0,
+          "z_m": 125.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 66.0,
+          "z_m": 157.0,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 184.0,
+          "z_m": 93.0,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 125.0,
+          "z_m": 125.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "takane_30",
+      "terrain_id": "takane_30",
+      "name": "高嶺の長城",
+      "mode_id": "war_30",
+      "size_m": 440,
+      "description": "崖上の長城と三つの門、中洲の橋砦、北と南の高橋",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 45.375,
+          "z_m": 220.0
+        },
+        {
+          "team": "B",
+          "x_m": 394.625,
+          "z_m": 220.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 81.125,
+          "z_m": 191.125,
+          "reserve": 560
+        },
+        {
+          "id": "c2",
+          "x_m": 358.875,
+          "z_m": 248.875,
+          "reserve": 560
+        },
+        {
+          "id": "c3",
+          "x_m": 220.0,
+          "z_m": 220.0,
+          "reserve": 376
+        },
+        {
+          "id": "c4",
+          "x_m": 152.625,
+          "z_m": 293.5625,
+          "reserve": 376
+        },
+        {
+          "id": "c5",
+          "x_m": 287.375,
+          "z_m": 146.4375,
+          "reserve": 376
+        },
+        {
+          "id": "c6",
+          "x_m": 180.8125,
+          "z_m": 118.25,
+          "reserve": 376
+        },
+        {
+          "id": "c7",
+          "x_m": 259.1875,
+          "z_m": 321.75,
+          "reserve": 376
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "yatsuhashi_30",
+      "terrain_id": "yatsuhashi_30",
+      "name": "八つ橋の大河口",
+      "mode_id": "war_30",
+      "size_m": 440,
+      "description": "崖上の陣から大河口へ。三本の流れに八つの橋、潟の中の灯台岩",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 41.25,
+          "z_m": 220.0
+        },
+        {
+          "team": "B",
+          "x_m": 398.75,
+          "z_m": 220.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 77.0,
+          "z_m": 184.25,
+          "reserve": 560
+        },
+        {
+          "id": "c2",
+          "x_m": 363.0,
+          "z_m": 255.75,
+          "reserve": 560
+        },
+        {
+          "id": "c3",
+          "x_m": 220.0,
+          "z_m": 220.0,
+          "reserve": 376
+        },
+        {
+          "id": "c4",
+          "x_m": 159.5,
+          "z_m": 83.875,
+          "reserve": 376
+        },
+        {
+          "id": "c5",
+          "x_m": 280.5,
+          "z_m": 356.125,
+          "reserve": 376
+        },
+        {
+          "id": "c6",
+          "x_m": 184.25,
+          "z_m": 357.5,
+          "reserve": 376
+        },
+        {
+          "id": "c7",
+          "x_m": 255.75,
+          "z_m": 82.5,
+          "reserve": 376
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "chihiro_30",
+      "terrain_id": "chihiro_30",
+      "name": "千尋の迷い谷",
+      "mode_id": "war_30",
+      "size_m": 440,
+      "description": "赤い台地を刻む迷路の峡谷。谷底の道と、台地を結ぶ高橋",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 42.625,
+          "z_m": 220.0
+        },
+        {
+          "team": "B",
+          "x_m": 397.375,
+          "z_m": 220.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 77.0,
+          "z_m": 185.625,
+          "reserve": 560
+        },
+        {
+          "id": "c2",
+          "x_m": 363.0,
+          "z_m": 254.375,
+          "reserve": 560
+        },
+        {
+          "id": "c3",
+          "x_m": 220.0,
+          "z_m": 220.0,
+          "reserve": 376
+        },
+        {
+          "id": "c4",
+          "x_m": 193.875,
+          "z_m": 42.625,
+          "reserve": 376
+        },
+        {
+          "id": "c5",
+          "x_m": 246.125,
+          "z_m": 397.375,
+          "reserve": 376
+        },
+        {
+          "id": "c6",
+          "x_m": 189.0625,
+          "z_m": 139.5625,
+          "reserve": 376
+        },
+        {
+          "id": "c7",
+          "x_m": 250.9375,
+          "z_m": 300.4375,
+          "reserve": 376
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "homura_50",
+      "terrain_id": "homura_50",
+      "name": "焔の大釜",
+      "mode_id": "war_50",
+      "size_m": 520,
+      "description": "大火口の環状稜線、三段の段丘、火口湖の噴石丘。西と東の門と稜線越えの階段",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 57.2,
+          "z_m": 260.0
+        },
+        {
+          "team": "B",
+          "x_m": 462.8,
+          "z_m": 260.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 97.5,
+          "z_m": 214.5,
+          "reserve": 900
+        },
+        {
+          "id": "c2",
+          "x_m": 422.5,
+          "z_m": 305.5,
+          "reserve": 900
+        },
+        {
+          "id": "c3",
+          "x_m": 260.0,
+          "z_m": 260.0,
+          "reserve": 600
+        },
+        {
+          "id": "c4",
+          "x_m": 140.4,
+          "z_m": 431.6,
+          "reserve": 600
+        },
+        {
+          "id": "c5",
+          "x_m": 379.6,
+          "z_m": 88.39999999999998,
+          "reserve": 600
+        },
+        {
+          "id": "c6",
+          "x_m": 220.2059563240585,
+          "z_m": 150.66676357155956,
+          "reserve": 600
+        },
+        {
+          "id": "c7",
+          "x_m": 299.7940436759415,
+          "z_m": 369.33323642844044,
+          "reserve": 600
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "shiramo_50",
+      "terrain_id": "shiramo_50",
+      "name": "白霜の氷湖",
+      "mode_id": "war_50",
+      "size_m": 520,
+      "description": "凍った大湖と二段の断崖。氷の大階段、凍り滝の道、湖心の岩島",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 52.0,
+          "z_m": 260.0
+        },
+        {
+          "team": "B",
+          "x_m": 468.0,
+          "z_m": 260.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 97.5,
+          "z_m": 221.0,
+          "reserve": 900
+        },
+        {
+          "id": "c2",
+          "x_m": 422.5,
+          "z_m": 299.0,
+          "reserve": 900
+        },
+        {
+          "id": "c3",
+          "x_m": 260.0,
+          "z_m": 260.0,
+          "reserve": 600
+        },
+        {
+          "id": "c4",
+          "x_m": 169.0,
+          "z_m": 455.0,
+          "reserve": 600
+        },
+        {
+          "id": "c5",
+          "x_m": 351.0,
+          "z_m": 65.0,
+          "reserve": 600
+        },
+        {
+          "id": "c6",
+          "x_m": 148.20000000000002,
+          "z_m": 196.3,
+          "reserve": 600
+        },
+        {
+          "id": "c7",
+          "x_m": 371.79999999999995,
+          "z_m": 323.7,
+          "reserve": 600
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "amatsu_50",
+      "terrain_id": "amatsu_50",
+      "name": "天つ浮島",
+      "mode_id": "war_50",
+      "size_m": 520,
+      "description": "霧の谷にそびえる浮島の列。三筋の高橋と谷底の道、中央島の天の祠",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 50.7,
+          "z_m": 260.0
+        },
+        {
+          "team": "B",
+          "x_m": 469.3,
+          "z_m": 260.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 97.5,
+          "z_m": 215.8,
+          "reserve": 900
+        },
+        {
+          "id": "c2",
+          "x_m": 422.5,
+          "z_m": 304.2,
+          "reserve": 900
+        },
+        {
+          "id": "c3",
+          "x_m": 260.0,
+          "z_m": 260.0,
+          "reserve": 600
+        },
+        {
+          "id": "c4",
+          "x_m": 158.6,
+          "z_m": 425.1,
+          "reserve": 600
+        },
+        {
+          "id": "c5",
+          "x_m": 361.4,
+          "z_m": 94.89999999999998,
+          "reserve": 600
+        },
+        {
+          "id": "c6",
+          "x_m": 158.6,
+          "z_m": 94.9,
+          "reserve": 600
+        },
+        {
+          "id": "c7",
+          "x_m": 361.4,
+          "z_m": 425.1,
+          "reserve": 600
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "tutorial_1",
+      "terrain_id": "tutorial_1",
+      "name": "はじまりの野",
+      "mode_id": "war_5",
+      "size_m": 200,
+      "description": "チュートリアルの野。低い段、台地と坂、谷と橋、練習場",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 24.0,
+          "z_m": 100.0
+        },
+        {
+          "team": "B",
+          "x_m": 176.0,
+          "z_m": 100.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 36.0,
+          "z_m": 124.0,
+          "reserve": 120
+        },
+        {
+          "id": "c2",
+          "x_m": 164.0,
+          "z_m": 76.0,
+          "reserve": 120
+        },
+        {
+          "id": "c3",
+          "x_m": 100.0,
+          "z_m": 100.0,
+          "reserve": 94
+        }
+      ],
+      "enabled": false,
+      "tutorial": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "range_1",
+      "terrain_id": "range_1",
+      "name": "ためしの原",
+      "mode_id": "war_5",
+      "size_m": 200,
+      "description": "練習場。平らな原にカカシ、高台と坂、堀と橋",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 24.0,
+          "z_m": 100.0
+        },
+        {
+          "team": "B",
+          "x_m": 176.0,
+          "z_m": 100.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 20.0,
+          "z_m": 180.0,
+          "reserve": 60
+        },
+        {
+          "id": "c2",
+          "x_m": 180.0,
+          "z_m": 20.0,
+          "reserve": 60
+        }
+      ],
+      "enabled": false,
+      "range": true,
+      "geometry_status": "generated"
+    },
+    {
+      "id": "sakaino_100",
+      "terrain_id": "sakaino_100",
+      "name": "境野の裂け谷",
+      "mode_id": "war_100",
+      "size_m": 700,
+      "description": "大地を裂く谷と中央の大野。二本の高橋、森の廃館、砦の台地",
+      "bases": [
+        {
+          "team": "A",
+          "x_m": 58.0,
+          "z_m": 350.0
+        },
+        {
+          "team": "B",
+          "x_m": 642.0,
+          "z_m": 350.0
+        }
+      ],
+      "crystals": [
+        {
+          "id": "c1",
+          "x_m": 124.0,
+          "z_m": 306.0,
+          "reserve": 1600
+        },
+        {
+          "id": "c2",
+          "x_m": 576.0,
+          "z_m": 394.0,
+          "reserve": 1600
+        },
+        {
+          "id": "c3",
+          "x_m": 350.0,
+          "z_m": 350.0,
+          "reserve": 850
+        },
+        {
+          "id": "c4",
+          "x_m": 206.0,
+          "z_m": 114.0,
+          "reserve": 850
+        },
+        {
+          "id": "c5",
+          "x_m": 494.0,
+          "z_m": 586.0,
+          "reserve": 850
+        },
+        {
+          "id": "c6",
+          "x_m": 214.0,
+          "z_m": 506.0,
+          "reserve": 850
+        },
+        {
+          "id": "c7",
+          "x_m": 486.0,
+          "z_m": 194.0,
+          "reserve": 850
+        },
+        {
+          "id": "c8",
+          "x_m": 330.0,
+          "z_m": 52.0,
+          "reserve": 850
+        },
+        {
+          "id": "c9",
+          "x_m": 370.0,
+          "z_m": 648.0,
+          "reserve": 850
+        },
+        {
+          "id": "c10",
+          "x_m": 262.0,
+          "z_m": 280.0,
+          "reserve": 850
+        },
+        {
+          "id": "c11",
+          "x_m": 438.0,
+          "z_m": 420.0,
+          "reserve": 850
+        }
+      ],
+      "enabled": true,
+      "geometry_status": "generated",
+      "spawns": [
+        {
+          "team": "A",
+          "x_m": 56.0,
+          "z_m": 302.0
+        },
+        {
+          "team": "A",
+          "x_m": 56.0,
+          "z_m": 398.0
+        },
+        {
+          "team": "A",
+          "x_m": 82.0,
+          "z_m": 350.0
+        },
+        {
+          "team": "B",
+          "x_m": 644.0,
+          "z_m": 398.0
+        },
+        {
+          "team": "B",
+          "x_m": 644.0,
+          "z_m": 302.0
+        },
+        {
+          "team": "B",
+          "x_m": 618.0,
+          "z_m": 350.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "batch": "b2-frostbinder",
+  "family": "skills",
+  "anchor": "ART/skills/src/wind_cut.png",
+  "items": [
+    { "id": "basic_magic", "group": "frostbinder", "accent": "arcane cyan", "shape": "glowing orb with a short tail", "done": true },
+    { "id": "focus", "group": "frostbinder", "accent": "white-gold", "shape": "floating faceted crystal inside converging rings", "done": true },
+
+    { "id": "ice_bolt", "group": "frostbinder", "accent": "frost blue", "shape": "short jagged ice chunk flying diagonally",
+      "subject": "a short jagged chunk of solid blue ice flying diagonally toward the upper right, a trail of frosty mist and tiny frozen cube crystals behind it" },
+    { "id": "ice_spear", "group": "frostbinder", "accent": "pale glacier white", "shape": "long thin spear of ice pointing upward",
+      "subject": "a large thick spear of clear glacier ice with a broad faceted spearhead, pointing diagonally to the upper right and filling the canvas corner to corner, bright pale white frost glowing along its edges, pale white frost cubes crumbling off its base" },
+    { "id": "frost_wave", "group": "frostbinder", "accent": "deep sapphire", "shape": "breaking wave of frost curling over",
+      "subject": "a huge curling wave of frost and snow breaking over to the right like an ocean wave frozen mid-crash, deep sapphire-blue shadows inside the curl, chunky ice cubes spraying from its crest" },
+    { "id": "ice_field", "group": "frostbinder", "accent": "aquamarine", "shape": "magic circle on the ground ringed by upward ice spikes",
+      "subject": "a glowing aquamarine magic circle on frozen ground seen from slightly above, a ring of sharp ice spikes jutting upward around its edge, frozen cube shards scattered on the ice" },
+    { "id": "brittle_ice", "group": "frostbinder", "accent": "icy lilac", "shape": "cracked ice sigil shattering into shards",
+      "subject": "a flat hexagonal sigil of ice engraved with a single rune, cracking across its face and shattering into sharp shards, icy lilac light leaking from the cracks, small lilac ice cubes breaking away" }
+  ]
+}

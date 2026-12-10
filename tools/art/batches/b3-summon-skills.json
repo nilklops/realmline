@@ -1,0 +1,23 @@
+{
+  "batch": "b3-summon-skills",
+  "family": "summon_skills",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "lance_jab", "group": "cavalier", "accent": "pale blue", "shape": "lance tip with a short cone burst",
+      "subject": "a steel lance tip stabbing forward out of a short fan-shaped burst of pale-blue force, small pale-blue cube sparks at the point" },
+    { "id": "lance_thrust", "group": "cavalier", "accent": "white", "shape": "long lance driving through a streak line",
+      "subject": "a long lance driving diagonally across the canvas through a straight white streak of speed lines, white cube shards trailing behind" },
+    { "id": "resist", "group": "cavalier", "accent": "golden", "shape": "horse-crest kite shield in a ward aura",
+      "subject": "a kite shield bearing a horse-head crest, wrapped in a glowing golden ward aura, small golden cube motes around it" },
+    { "id": "stomp", "group": "siege_beast", "accent": "earthy brown", "shape": "giant hoof cracking the ground",
+      "subject": "a giant armoured hoof slamming down on cracked ground, an earthy-brown ring of shockwave and chunky dirt cubes flying up" },
+    { "id": "cannon", "group": "siege_beast", "accent": "fiery orange", "shape": "siege cannon firing an arcing ball",
+      "subject": "a squat iron siege cannon firing, a heavy cannonball flying up in an arc with a fiery-orange muzzle blast and smoke, small orange cube sparks" },
+    { "id": "sickle", "group": "war_spirit", "accent": "violet", "shape": "spectral sickle in a sweeping arc",
+      "subject": "a spectral sickle blade mid-swing leaving a wide violet crescent sweep, small violet cube shards along the arc" },
+    { "id": "ice_chain", "group": "war_spirit", "accent": "icy blue", "shape": "flying chain of ice links",
+      "subject": "a chain of frosted ice links flying forward with a hooked icicle tip, icy-blue frost trail and small ice cubes" },
+    { "id": "dark_aura", "group": "war_spirit", "accent": "inky black-purple", "shape": "expanding ring of dark smoke",
+      "subject": "a dark orb bursting into an expanding ring of inky black-purple smoke that swallows light, small black cubes swirling in the ring" }
+  ]
+}

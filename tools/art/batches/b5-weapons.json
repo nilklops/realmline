@@ -1,0 +1,21 @@
+{
+  "batch": "b5-weapons",
+  "family": "weapons",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "flame_axe", "group": "weapons", "accent": "flame orange", "shape": "broad two-handed war axe standing diagonally",
+      "subject": "a large two-handed war axe standing diagonally, its single broad crescent blade glowing molten orange along the edge with flames licking off it, a dark iron haft bound in leather, small ember cubes, the weapon shown alone with nothing holding it" },
+    { "id": "frost_shield", "group": "weapons", "accent": "ice blue", "shape": "tall rectangular tower shield standing upright",
+      "subject": "a tall rectangular tower shield standing upright and seen face-on, faced with thick plates of pale-blue ice, frost crystals growing along its iron rim, a cold glow from its centre boss, small ice cubes falling, the weapon shown alone with nothing holding it" },
+    { "id": "venom_dagger", "group": "weapons", "accent": "poison violet", "shape": "curved dagger lying diagonally",
+      "subject": "a single curved dagger lying diagonally with its tip at the upper right, a dark steel blade with glowing poison-violet venom running down a groove and dripping off the tip, a wrapped grip and small cross-guard, violet droplet cubes, the weapon shown alone with nothing holding it" },
+    { "id": "thunder_bow", "group": "weapons", "accent": "thunder yellow", "shape": "tall recurve bow standing upright",
+      "subject": "a large thick-limbed recurve bow standing upright and filling the canvas, broad dark-wood limbs with bright gold-trimmed tips carved with zigzag lightning patterns, the bowstring a bright crackling line of thunder-yellow electricity, lightning arcs leaping from both limb tips, small yellow spark cubes, no arrow, the weapon shown alone with nothing holding it" },
+    { "id": "frostfire_staff", "group": "weapons", "accent": "ember orange and frost blue", "shape": "staff with two crystals side by side at its head",
+      "subject": "a tall wooden staff standing diagonally, its forked head holding two crystals side by side, the left one burning ember orange and the right one frozen frost blue, a ribbon of flame and a ribbon of frost twisting around the head, the weapon shown alone with nothing holding it" },
+    { "id": "thunderfrost_staff", "group": "weapons", "accent": "pale cyan with yellow sparks", "shape": "staff with a claw head gripping an ice crystal",
+      "subject": "a tall dark-metal staff standing diagonally, its head a three-pronged claw gripping one pale-cyan ice crystal, thin yellow lightning arcing between the claw tips around the crystal, small ice and spark cubes, the weapon shown alone with nothing holding it" },
+    { "id": "storm_staff", "group": "weapons", "accent": "storm teal", "shape": "gnarled staff topped by a swirling cloud orb",
+      "subject": "a tall gnarled wooden staff standing diagonally, topped by a small round swirling storm cloud in teal and grey with white lightning flickering inside it, curling wind streaks spiralling down the shaft, the weapon shown alone with nothing holding it" }
+  ]
+}

@@ -1,0 +1,24 @@
+# dependencies and build output
+node_modules
+dist/
+bin/
+*.wasm
+client/public/wasm_exec.js
+__pycache__/
+
+# secrets and local state: never commit
+*.key
+.env
+.env.*
+*.db
+*.db-*
+
+# local tool inputs (tools/art, tools/fonts)
+.art/
+.fonts/
+tools/art/deny-titles.txt
+
+# screenshots, recordings and scratch output
+client/scripts/shots/
+client/*-media/
+.superpowers/

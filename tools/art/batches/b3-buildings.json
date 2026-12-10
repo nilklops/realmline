@@ -1,0 +1,23 @@
+{
+  "batch": "b3-buildings",
+  "family": "buildings",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "territory_tower", "group": "buildings", "accent": "royal purple", "shape": "tall fortified tower crowned with a crystal",
+      "subject": "a tall fortified stone tower seen from a low angle, a large glowing royal-purple crystal set in its crown and a pennant flying from the top, small purple cube motes around the crystal" },
+    { "id": "frontier_tower", "group": "buildings", "accent": "fresh green", "shape": "slim timber watchtower with a signal fire",
+      "subject": "a slim timber outpost watchtower on a short stone footing, a fresh-green signal fire burning in a brazier on its top platform, small green cube embers" },
+    { "id": "guard_tower", "group": "buildings", "accent": "steel blue", "shape": "squat round turret with a mounted ballista",
+      "subject": "a squat round stone turret with a big mounted ballista aiming over its battlements, steel-blue banners and iron fittings, small grey stone cube chips" },
+    { "id": "siege_foundry", "group": "buildings", "accent": "molten orange", "shape": "stone altar-forge with an anvil",
+      "subject": "a heavy siege altar-forge: a massive iron anvil on a carved stone altar with a furnace mouth pouring molten-orange light, chunky orange cube sparks" },
+    { "id": "spirit_gate", "group": "buildings", "accent": "spectral teal", "shape": "stone archway with a swirling portal",
+      "subject": "a dark carved stone archway gate holding a swirling spectral-teal portal, small teal cube wisps drifting out of the portal" },
+    { "id": "wall", "group": "buildings", "accent": "slate grey", "shape": "crenellated wall segment",
+      "subject": "a thick crenellated stone wall segment at a three-quarter view, slate-grey blocks bound with iron bands, small stone cube chips at its foot" },
+    { "id": "scaffold", "group": "buildings", "accent": "pale timber", "shape": "lattice of timber beams with a ladder",
+      "subject": "a wooden scaffold: a lattice of crossed pale-timber beams with a plank platform and a ladder leaning on it, small wood cube chips" },
+    { "id": "jammer", "group": "buildings", "accent": "deep indigo", "shape": "obelisk sending out distortion rings",
+      "subject": "a dark stone obelisk topped with a deep-indigo crystal sending out wavering concentric rings of distortion, small indigo cubes flickering in the rings" }
+  ]
+}

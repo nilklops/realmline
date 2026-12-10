@@ -1,0 +1,27 @@
+{
+  "batch": "b2-infiltrator",
+  "family": "skills",
+  "anchor": "ART/skills/src/wind_cut.png",
+  "items": [
+    { "id": "basic_melee", "group": "infiltrator", "accent": "pale steel silver", "shape": "single diagonal slash streak", "done": true },
+
+    { "id": "hide", "group": "infiltrator", "accent": "midnight indigo", "shape": "half-faded mask dissolving into smoke",
+      "subject": "a plain dark rogue's half mask floating alone, its right half dissolving into curling midnight-indigo smoke, small indigo cube motes fading away" },
+    { "id": "leg_cut", "group": "infiltrator", "accent": "blood red", "shape": "low horizontal dagger slash across an armoured greave",
+      "subject": "an armoured leg greave standing upright, a low horizontal dagger slash cutting across its shin with a bright blood-red slash streak, small red cube chips flying off" },
+    { "id": "armor_cut", "group": "infiltrator", "accent": "molten orange", "shape": "breastplate split by a vertical crack",
+      "subject": "a steel breastplate seen face-on split by a deep vertical crack down its centre, molten orange sparks spraying from the crack, chunky steel cube fragments breaking away" },
+    { "id": "arm_cut", "group": "infiltrator", "accent": "ghostly white", "shape": "horizontal sword broken into two pieces",
+      "subject": "a sword lying horizontal across the canvas, broken clean into two separate pieces with a wide gap in the middle, the hilt half on the left and the blade half on the right tilting away, a ghostly white burst filling the gap, small white and grey steel cube shards scattering (no blue)" },
+    { "id": "power_cut", "group": "infiltrator", "accent": "azure", "shape": "mana crystal sliced in half by a dagger",
+      "subject": "a glowing azure mana crystal sliced cleanly in half by a thin dagger, bright azure mana leaking and draining out of the cut, small azure cube motes falling away" },
+    { "id": "poison_cloud", "group": "infiltrator", "accent": "sickly green", "shape": "round billowing cloud of fog",
+      "subject": "a round billowing cloud of thick sickly-green toxic fog filling the centre, darker swirls inside it, small green cube droplets drifting out of it" },
+    { "id": "blind_cloud", "group": "infiltrator", "accent": "smoky black with pale grey", "shape": "spreading ink-black smoke burst",
+      "subject": "a burst of ink-black smoke spreading outward from a broken glass vial at the centre, pale grey highlights on the smoke billows, small black and grey cube flecks" },
+    { "id": "venom_dash", "group": "infiltrator", "accent": "venom purple", "shape": "dagger lunging forward with a long dash trail",
+      "subject": "a curved dagger lunging forward to the upper right with a long purple venom dash trail behind it, venom drops flung off the blade, small purple cube droplets" },
+    { "id": "ambush", "group": "infiltrator", "accent": "golden yellow", "shape": "two daggers crossing from a dark void with a sudden flash",
+      "subject": "two daggers thrusting out of a pitch-dark void from opposite sides and crossing at the centre in a sudden golden-yellow flash, small golden cube sparks" }
+  ]
+}

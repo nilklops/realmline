@@ -1,0 +1,27 @@
+{
+  "batch": "b2-ranger",
+  "family": "skills",
+  "anchor": "ART/skills/src/wind_cut.png",
+  "items": [
+    { "id": "basic_bow", "group": "ranger", "accent": "warm amber", "shape": "drawn longbow with a nocked arrow",
+      "subject": "a wooden longbow drawn taut with one arrow nocked and pointing up to the right, the bowstring glowing faintly, small amber cube motes around the string" },
+    { "id": "arrow_arc", "group": "ranger", "accent": "sky cyan", "shape": "single arrow on a high curved arc trail",
+      "subject": "a single arrow flying along a high curved arc, a long glowing sky-cyan trail tracing the arc from lower left over the top and down to the right, small cyan cube motes along the trail" },
+    { "id": "fire_arrow", "group": "ranger", "accent": "flame orange", "shape": "arrow with a burning head flying diagonally",
+      "subject": "a single arrow flying diagonally toward the upper right with its head wrapped in roaring flame, a short fire trail, chunky orange ember cubes shedding off" },
+    { "id": "arrow_rain", "group": "ranger", "accent": "steel grey", "shape": "many arrows falling down in parallel",
+      "subject": "a dense volley of many arrows falling steeply downward in parallel from a dark sky, their steel heads glinting, small grey stone cubes bursting up where they land at the bottom" },
+    { "id": "poison_arrow", "group": "ranger", "accent": "toxic green", "shape": "arrowhead close-up dripping venom",
+      "subject": "a large barbed arrowhead in close-up pointing down to the left, coated in glowing toxic green venom dripping off its tip in thick drops, small green cube droplets" },
+    { "id": "slow_arrow", "group": "ranger", "accent": "lilac", "shape": "arrow trailing tangling coiled threads",
+      "subject": "a single arrow flying to the right trailing long tangling coils of glowing lilac thread that loop and snare behind it, small lilac cube motes caught in the threads" },
+    { "id": "piercing_arrow", "group": "ranger", "accent": "bright white", "shape": "arrow bursting through a splintering wooden plank",
+      "subject": "a single arrow punching straight through a thick wooden plank at the centre, the plank splintering outward around the hole, a bright white flash at the point of exit, chunky wood cubes flying" },
+    { "id": "longshot", "group": "ranger", "accent": "deep blue", "shape": "arrow streaking toward a distant small target ring",
+      "subject": "a single arrow streaking away from the viewer toward a tiny glowing target ring far in the distance, a long straight deep-blue vapour trail converging to the target, small blue cube motes" },
+    { "id": "charged_arrow", "group": "ranger", "accent": "crimson", "shape": "heavy arrow wrapped in a spiralling energy helix",
+      "subject": "a heavy thick arrow pointing straight up, a crimson energy helix spiralling tightly around its shaft and gathering at the head into a bright glow, small crimson cube sparks" },
+    { "id": "retreat_arrow", "group": "ranger", "accent": "jade", "shape": "arrow flying one way with a backward swooping wind curl",
+      "subject": "a single arrow flying to the left while a big jade-green wind curl swoops backward to the right behind it like a recoil, a few loose feathers and small jade cube motes in the swirl" }
+  ]
+}

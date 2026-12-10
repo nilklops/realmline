@@ -1,0 +1,218 @@
+{
+ "about": "server/wirebin_test.go TestWireBinFixture (-update-wirebin): binary radar and building frames (FrBinary payloads) and the JSON message each stands for; buildings apply in order; bad: payloads a fresh decoder refuses",
+ "radar": [
+  {
+   "hex": "010000",
+   "json": {
+    "t": "radar",
+    "full": false,
+    "list": []
+   }
+  },
+  {
+   "hex": "0101030ed2012905feff0400efffffff3f018eda9601",
+   "json": {
+    "t": "radar",
+    "full": true,
+    "list": [
+     {
+      "id": 3,
+      "x": 10.5,
+      "z": -2.1,
+      "s": true
+     },
+     {
+      "id": 4,
+      "x": 4095.9,
+      "z": 0,
+      "f": true
+     },
+     {
+      "id": 4294967295,
+      "x": -0.1,
+      "z": 123456.7,
+      "s": true,
+      "f": true
+     }
+    ]
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "hex": "020202fd0f0f7465727269746f72795f746f776572880ed00f80c901c01880a001020180d30e0707ff1d03e99680010564019a9999999999b93f0100000000000000800159f3f8c21f6ea5810109ffffffff0f808080808040",
+   "json": {
+    "t": "buildings",
+    "list": [
+     {
+      "id": 2,
+      "type": "territory_tower",
+      "team": 0,
+      "hp": 900,
+      "maxHp": 1000,
+      "x": 100.5,
+      "y": 12.25,
+      "z": 80,
+      "rot": 1,
+      "done": true,
+      "doneAtMs": 120000,
+      "owner": 7
+     },
+     {
+      "id": 9,
+      "type": "門",
+      "team": -1,
+      "hp": -3,
+      "maxHp": 50,
+      "x": 0.1,
+      "y": -0,
+      "z": -1e-300,
+      "rot": -1,
+      "done": false,
+      "doneAtMs": -5,
+      "owner": 4294967295,
+      "seenAtMs": 1099511627776
+     }
+    ]
+   }
+  },
+  {
+   "hex": "03040003028410a40d904e26fd1f0d73696567655f666f756e647279ac4cf41c01cc72edc2eab36e40f4ea01ac170401949ab7d5aa39cfd0bbcb05aacaa59edc01d7ffffff0f110477616c6c01000000000000c042",
+   "json": {
+    "t": "buildings",
+    "list": [
+     {
+      "id": 2,
+      "type": "territory_tower",
+      "team": 0,
+      "hp": 850,
+      "maxHp": 1000,
+      "x": 100.5,
+      "y": 12.25,
+      "z": 80,
+      "rot": 1,
+      "done": true,
+      "doneAtMs": 120000,
+      "owner": 7,
+      "seenAtMs": 5000
+     },
+     {
+      "id": 9,
+      "type": "門",
+      "team": -1,
+      "hp": -3,
+      "maxHp": 50,
+      "x": 0.1,
+      "y": -0,
+      "z": -1e-300,
+      "rot": -1,
+      "done": false,
+      "doneAtMs": -5,
+      "owner": 4294967295,
+      "seenAtMs": 1099511627776
+     },
+     {
+      "id": 40,
+      "type": "siege_foundry",
+      "team": 0,
+      "hp": 4886,
+      "maxHp": 1850,
+      "x": 245.62240740181585,
+      "y": 117.453125,
+      "z": 11.671875,
+      "rot": 2,
+      "done": true,
+      "doneAtMs": 984979269258,
+      "owner": 1500440655,
+      "seenAtMs": 29559665301
+     },
+     {
+      "id": 4294967295,
+      "type": "wall",
+      "team": 0,
+      "hp": 0,
+      "maxHp": 0,
+      "x": 35184372088832,
+      "y": 0,
+      "z": 0,
+      "rot": 0,
+      "done": false,
+      "doneAtMs": 0,
+      "owner": 0
+     }
+    ]
+   }
+  },
+  {
+   "hex": "030301020109800201",
+   "json": {
+    "t": "buildings",
+    "list": [
+     {
+      "id": 9,
+      "type": "門",
+      "team": -1,
+      "hp": -3,
+      "maxHp": 50,
+      "x": 0.1,
+      "y": -0,
+      "z": -1e-300,
+      "rot": -1,
+      "done": true,
+      "doneAtMs": -5,
+      "owner": 4294967295,
+      "seenAtMs": 1099511627776
+     },
+     {
+      "id": 40,
+      "type": "siege_foundry",
+      "team": 0,
+      "hp": 4886,
+      "maxHp": 1850,
+      "x": 245.62240740181585,
+      "y": 117.453125,
+      "z": 11.671875,
+      "rot": 2,
+      "done": true,
+      "doneAtMs": 984979269258,
+      "owner": 1500440655,
+      "seenAtMs": 29559665301
+     },
+     {
+      "id": 4294967295,
+      "type": "wall",
+      "team": 0,
+      "hp": 0,
+      "maxHp": 0,
+      "x": 35184372088832,
+      "y": 0,
+      "z": 0,
+      "rot": 0,
+      "done": false,
+      "doneAtMs": 0,
+      "owner": 0
+     }
+    ]
+   }
+  },
+  {
+   "hex": "030003091fd7ffffff0f00",
+   "json": {
+    "t": "buildings",
+    "list": []
+   }
+  }
+ ],
+ "bad": [
+  "",
+  "01",
+  "0102",
+  "01010000",
+  "010200",
+  "020402fd1f0f7465727269746f72795f746f776572a40dd00f80c901c01880a001020180d30e07904e07ff1d03e99680010564019a9999999999b93f0100000000000000800159f3f8c21f6ea5810109ffffffff0f8080808080401ffd1f0d73696567655f666f756e647279ac4cf41c01cc72edc2eab36e40f4ea01ac170401949ab7d5aa39cfd0bbcb05aacaa59edc01d7ffffff0f110477616c6c01000000000000c0",
+  "020402fd1f0f7465727269746f72795f746f776572a40dd00f80c901c01880a001020180d30e07904e07ff1d03e99680010564019a9999999999b93f0100000000000000800159f3f8c21f6ea5810109ffffffff0f8080808080401ffd1f0d73696567655f666f756e647279ac4cf41c01cc72edc2eab36e40f4ea01ac170401949ab7d5aa39cfd0bbcb05aacaa59edc01d7ffffff0f110477616c6c01000000000000c04200",
+  "0304000402fd1f0f7465727269746f72795f746f776572a40dd00f80c901c01880a001020180d30e07904e07ff1d03e99680010564019a9999999999b93f0100000000000000800159f3f8c21f6ea5810109ffffffff0f8080808080401ffd1f0d73696567655f666f756e647279ac4cf41c01cc72edc2eab36e40f4ea01ac170401949ab7d5aa39cfd0bbcb05aacaa59edc01d7ffffff0f110477616c6c01000000000000c042",
+  "04",
+  "0101010000"
+ ]
+}

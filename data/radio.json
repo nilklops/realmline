@@ -1,0 +1,32 @@
+{
+  "_doc": "Team radio (quick comms). The match server relays a line only to the sender's team; the client reads the text, the wheel order and the voice files (client/public/audio/voice/<voice>/<line>.ogg) by id. Limits (data/radio.go Radio): per player min_gap_ms / window_max per window_ms; per team a token bucket (team_burst, team_per_s; a bot needs team_bot_reserve tokens more); fill bots call help below bot_help_hp only when a human or mender ally is within bot_help_reach_m and the enemies outnumber the allies within bot_fight_m. The client keeps the busy case calm (radio/radio.ts: one voice at a time, merged cut-ins, at most 3 markers).",
+  "min_gap_ms": 1500,
+  "window_ms": 10000,
+  "window_max": 4,
+  "bot_help_hp": 0.3,
+  "bot_help_gap_ms": 60000,
+  "bot_team_gap_ms": 20000,
+  "bot_help_reach_m": 30,
+  "bot_fight_m": 18,
+  "team_per_s": 1,
+  "team_burst": 3,
+  "team_bot_reserve": 1,
+  "voices": [
+    { "id": "m1", "label": "男声" },
+    { "id": "f1", "label": "女声" }
+  ],
+  "lines": [
+    { "id": "attack", "text": "攻めるぞ！", "short": "攻める", "follow": false },
+    { "id": "gather", "text": "こっちに来て！", "short": "集合", "follow": false },
+    { "id": "defend", "text": "ここを守れ！", "short": "守れ", "follow": false },
+    { "id": "enemy", "text": "敵が来るぞ！", "short": "敵襲", "follow": false },
+    { "id": "barrage", "text": "砲撃が来る、散れ！", "short": "散れ", "follow": false },
+    { "id": "retreat", "text": "下がれ！", "short": "下がれ", "follow": false },
+    { "id": "help", "text": "助けて！", "short": "助けて", "follow": true },
+    { "id": "heal", "text": "回復たのむ！", "short": "回復", "follow": true },
+    { "id": "ok", "text": "了解！", "short": "了解", "follow": false },
+    { "id": "thanks", "text": "ありがとう！", "short": "感謝", "follow": false },
+    { "id": "nice", "text": "ナイス！", "short": "ナイス", "follow": false },
+    { "id": "sorry", "text": "ごめん！", "short": "ごめん", "follow": false }
+  ]
+}

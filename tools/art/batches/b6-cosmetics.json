@@ -1,0 +1,17 @@
+{
+  "batch": "b6-cosmetics",
+  "family": "cosmetics",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "head_horns", "group": "head", "accent": "bone white", "shape": "circlet with two short horns", "done": true },
+    { "id": "head_lantern", "group": "head", "accent": "lantern amber", "shape": "straw hat with a hanging lantern", "done": true },
+    { "id": "head_crown_helm", "group": "head", "accent": "sandstone gold", "shape": "rounded helm with a stepped stone crown rim",
+      "subject": "a rounded open-faced helm of pale weathered carved stone plates, its top rim rising into a ring of short stepped crown points, a band of hammered gold across the brow with one small teal-glowing inlay at the centre, the helm sits alone on the vignette, small pale stone cube chips" },
+    { "id": "back_cape", "group": "back", "accent": "wine red", "shape": "flowing cape", "done": true },
+    { "id": "back_lamp_mantle", "group": "back", "accent": "ember amber", "shape": "short hooded mantle with lantern clasps",
+      "subject": "a short dark plum-brown hooded shoulder mantle laid open, its hem stitched with a glowing ember-amber thread pattern, two small round brass lantern clasps at the collar each holding a tiny calm amber flame, warm candle light on the cloth, small amber ember cubes drifting" },
+    { "id": "body_moss", "group": "body", "accent": "moss green", "shape": "long coat", "done": true },
+    { "id": "body_keeper_pauldrons", "group": "body", "accent": "lichen green", "shape": "pair of stone shoulder plates",
+      "subject": "a pair of heavy rounded shoulder plates carved from grey shrine stone, layered like overlapping slabs, tufts of lichen green moss growing in their seams, a dark leather strap joining them, small grey stone cubes chipping off, matte stone, no glow" }
+  ]
+}

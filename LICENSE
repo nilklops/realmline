@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 Nilklops
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope
+
+This MIT licence covers the source code and data of this repository, except:
+
+  - the image, map and animation files listed in LICENSE-ASSETS
+    (licensed under CC BY 4.0 instead);
+  - client/public/audio/ (NOT licensed under MIT or any open licence; see
+    client/public/audio/LICENSE.md);
+  - client/public/fonts/ (SIL Open Font License 1.1; see
+    client/public/fonts/OFL.txt);
+  - third-party code that carries its own notice (see THIRD_PARTY_NOTICES.md,
+    e.g. nav/ under the zlib and MIT notices in nav/LICENSE).
+
+The name "Realmline" and its logo are not licensed by this file.

@@ -1,0 +1,25 @@
+{
+  "name": "ryoiki-war-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "wasm": "mkdir -p public && cd .. && GOOS=js GOARCH=wasm go build -ldflags=\"-s -w\" -o client/public/sim.wasm ./wasm && cp \"$(go env GOROOT)/lib/wasm/wasm_exec.js\" client/public/",
+    "dev": "npm run wasm && vite",
+    "build": "npm run wasm && tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run wasm",
+    "test": "vitest run",
+    "bake-anim": "BAKE_ANIM=write vitest run src/anim/bake.test.ts"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.63.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

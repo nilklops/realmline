@@ -1,0 +1,11 @@
+{
+  "batch": "b7-mender-style",
+  "family": "styles",
+  "anchor": "ART/styles/src/frostbinder.png",
+  "refs": ["ART/styles/src/guardian.png", "ART/styles/src/ranger.png"],
+  "note": "The healer style's emblem (祈り手), repainted with the image model to match the style emblems.",
+  "items": [
+    { "id": "mender", "group": "styles", "accent": "sun gold and leaf green", "shape": "staff with a sun-disc ring over a laurel wreath",
+      "subject": "a heraldic emblem: an upright pale ash-wood staff topped with a gold ring holding a glowing sun disc, standing in front of a round leaf-green laurel wreath, small gold and green cube motes around the wreath" }
+  ]
+}

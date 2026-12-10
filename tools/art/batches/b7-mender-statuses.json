@@ -1,0 +1,13 @@
+{
+  "batch": "b7-mender-statuses",
+  "family": "statuses",
+  "anchor": "ART/statuses/src/guard.png",
+  "refs": ["ART/statuses/src/poise.png", "ART/statuses/src/attack_up.png"],
+  "note": "The healer's two helpful statuses (加護 aegis, 追い風 haste), repainted with the image model to match the status chips.",
+  "items": [
+    { "id": "aegis", "group": "status_chips", "kind": "buff", "accent": "pale gold", "shape": "hexagonal ward of glass panes around a heart of light",
+      "subject": "an upright hexagonal ward of translucent pale-gold glass panes enclosing a small bright heart of light, lit by a strong warm golden rim light (a helpful effect)" },
+    { "id": "haste", "group": "status_chips", "kind": "buff", "accent": "leaf green", "shape": "winged sandal on swept wind",
+      "subject": "a single leather sandal with a small leaf-green wing at its heel riding on swept streaks of wind, a few leaves in the streaks, lit by a strong warm golden rim light (a helpful effect)" }
+  ]
+}

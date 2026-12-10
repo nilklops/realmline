@@ -1,0 +1,34 @@
+Realmline assets licence
+
+Copyright (c) 2026 Nilklops
+
+The files listed below are licensed under the Creative Commons Attribution
+4.0 International licence (CC BY 4.0):
+
+    https://creativecommons.org/licenses/by/4.0/
+    full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Covered paths:
+
+  - client/public/art/        title, loading, key and menu card images
+  - client/public/ui/         icons, frames and cursors
+  - client/public/app/        app icons
+  - maps/                     battlefields, practice range and tutorial stage
+                              (height, mask and ground images, props, spots,
+                              previews and every other file in them)
+  - client/src/anim/baked/    baked character animation data
+
+Attribution: "Realmline assets by Nilklops, CC BY 4.0", with a link to the
+licence and an indication of any changes you made.
+
+Many of these images were made with the help of AI image tools and then
+edited; they are owned by Nilklops and released here under CC BY 4.0.
+
+NOT covered by this licence:
+
+  - client/public/audio/   all rights reserved; provided only for running
+                           Realmline; see client/public/audio/LICENSE.md
+  - client/public/fonts/   SIL Open Font License 1.1 (client/public/fonts/OFL.txt)
+  - the name "Realmline" and its logo (no trademark rights are granted)
+
+Everything else in the repository is under the MIT licence in LICENSE.

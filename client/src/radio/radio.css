@@ -1,0 +1,111 @@
+/* Team radio (radio/view.ts): the wheel, the cut-ins on the right, the world markers, the touch 無線 button. */
+
+/* ---- the wheel: centred, only while Tab is held (or the touch button opened it) */
+.rd-wheel { position: absolute; inset: 0; display: none; pointer-events: none; z-index: 60; /* over the 出撃準備 screen (.k-modal 40) */
+  background: radial-gradient(circle at 50% 50%, rgba(6, 8, 14, 0.32) 0, rgba(6, 8, 14, 0.12) 260px, transparent 420px); }
+.rd-wheel.on { display: block; }
+/* held Tab: a click anywhere is the wheel's (sends, as releasing Tab), never a button of a screen under it */
+.rd-wheel.on:not(.touch) { pointer-events: auto; }
+.rd-box { position: absolute; left: 50%; top: 50%; width: 392px; height: 392px; pointer-events: auto;
+  transform: translate(-50%, -50%) scale(var(--ui-scale, 1)); animation: rd-pop 120ms ease-out; }
+.rd-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rd-wedge { fill: rgba(14, 17, 27, 0.7); stroke: rgba(255, 255, 255, 0.14); stroke-width: 1.5; cursor: var(--k-cursor-pointer, pointer);
+  transition: fill 80ms; }
+.rd-wedge.sel { fill: rgba(232, 196, 106, 0.42); stroke: var(--k-gold, #e8c46a); stroke-width: 2.5; }
+.rd-label { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 1px;
+  color: #dfe5f0; font: 800 13px/1.15 var(--k-font); text-shadow: var(--k-outline); pointer-events: none; white-space: nowrap; }
+.rd-label .rd-ic { filter: drop-shadow(0 1px 0 #000); }
+.rd-label.sel { color: #fff3c8; transform: translate(-50%, -50%) scale(1.14); }
+.rd-label.sel .rd-ic { color: #ffd25a; }
+.rd-centre { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; box-sizing: border-box;
+  background: rgba(8, 10, 16, 0.86); border: 2px solid rgba(255, 255, 255, 0.16); pointer-events: auto; }
+.rd-centre.has { border-color: var(--k-gold, #e8c46a); }
+.rd-hint { color: #aab3c4; font: 700 12px/1.35 var(--k-font); text-wrap: balance; }
+.rd-centre.has .rd-hint { color: #fff; font: 900 14px/1.3 var(--k-font); letter-spacing: -0.02em; text-shadow: var(--k-outline); }
+.rd-dot { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+  background: #ffd25a; box-shadow: 0 0 0 2px #000; pointer-events: none; }
+.rd-wheel.touch .rd-dot { display: none; }
+@keyframes rd-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(calc(var(--ui-scale, 1) * 0.9)); } }
+
+/* ---- cut-ins: a short stack on the right, above the action bar, clear of the crosshair and the minimap */
+.rd-cuts { position: absolute; right: 14px; bottom: 186px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+  pointer-events: none; transform: scale(var(--ui-scale, 1)); transform-origin: 100% 100%; z-index: 12; }
+.rd-cut { --rd-team: #5f9cff; display: flex; align-items: center; gap: 8px; min-width: 210px; max-width: 300px; box-sizing: border-box;
+  padding: 5px 12px 5px 16px; color: #fff;
+  background: linear-gradient(100deg, rgba(10, 13, 22, 0.35) 0, rgba(10, 13, 22, 0.86) 34%, rgba(10, 13, 22, 0.9) 100%);
+  border-right: 4px solid var(--rd-team); clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%);
+  transform-origin: 100% 50%; transition: transform 160ms ease-out, opacity 160ms ease-out;
+  animation: rd-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+.rd-cut[data-age='1'] { transform: scale(0.9); opacity: 0.8; }
+.rd-cut[data-age='2'] { transform: scale(0.8); opacity: 0.6; }
+.rd-cut-style { flex: none; width: 38px; height: 38px; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--rd-team) 35%, #0c0f18); box-shadow: inset 0 0 0 1.5px var(--rd-team); font: 900 16px/1 var(--k-font); }
+.rd-cut-style .k-ic, .rd-cut-style img { width: 100%; height: 100%; }
+.rd-cut-body { display: flex; flex-direction: column; min-width: 0; }
+.rd-cut-head { display: flex; align-items: center; gap: 4px; color: var(--rd-team); font: 700 11.5px/1.2 var(--k-font); }
+.rd-cut-name { color: #c9d1e0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rd-cut.mine .rd-cut-name::after { content: '（自分）'; color: #8c95a8; }
+.rd-cut-text { font: 900 17px/1.25 var(--k-font); letter-spacing: 0.02em; text-shadow: var(--k-outline); white-space: nowrap; }
+@keyframes rd-in { from { transform: translateX(60px); opacity: 0; } 60% { opacity: 1; } }
+/* the same line again (another sender): ×n and a small pulse instead of a new card */
+.rd-cut-n { flex: none; margin-left: 2px; color: #ffe9a8; font: 900 15px/1 var(--k-font); text-shadow: var(--k-outline); }
+.rd-cut.bump { animation: rd-bump 260ms ease-out; }
+@keyframes rd-bump { 40% { filter: brightness(1.35); } }
+/* a bot's line: one quiet line (no style icon), fainter */
+.rd-cut.compact { min-width: 0; max-width: 240px; gap: 5px; padding: 2px 10px 2px 14px; opacity: 0.78;
+  background: linear-gradient(100deg, rgba(10, 13, 22, 0.2) 0, rgba(10, 13, 22, 0.66) 34%, rgba(10, 13, 22, 0.72) 100%);
+  border-right-width: 2px; animation: rd-in-quiet 200ms ease-out; color: #d6dceb; }
+.rd-cut.compact .rd-cut-name { font: 700 11px/1.2 var(--k-font); color: #9aa4b8; }
+.rd-cut.compact .rd-cut-text { font: 800 12.5px/1.25 var(--k-font); }
+.rd-cut.compact .rd-cut-n { font-size: 12px; }
+.rd-cut.compact .rd-ic { color: var(--rd-team); }
+.rd-cut.compact[data-age='1'], .rd-cut.compact[data-age='2'] { transform: none; opacity: 0.6; }
+@keyframes rd-in-quiet { from { opacity: 0; } }
+
+/* over the 出撃準備 screen (.k-modal 40): the team's lines that answer a call made from it show above it */
+:has(> .k-modal.prep.on) > .rd-cuts { z-index: 45; }
+
+/* ---- world markers over a teammate who called (through walls: a screen overlay), clamped to the edge */
+.rd-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.rd-mark { --rd-team: #5f9cff; position: absolute; left: 0; top: 0; width: 0; height: 0; transition: opacity 250ms linear; }
+/* a bot's marker: smaller, no pulsing ring */
+.rd-mark.bot .rd-mark-pin { transform: scale(0.72); }
+.rd-mark.bot .rd-mark-pin::before { animation: none; display: none; }
+.rd-mark.bot .rd-mark-lab { font-size: 11px; bottom: 14px; color: #d6dceb; }
+.rd-mark-pin { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #fff; background: var(--rd-team); box-shadow: 0 0 0 2px #10131c, 0 0 0 3.5px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(0, 0, 0, 0.5); }
+.rd-mark-pin::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--rd-team); animation: rd-ring 1.1s ease-out infinite; }
+.rd-mark-lab { position: absolute; left: 0; bottom: 19px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center;
+  white-space: nowrap; color: #fff; font: 800 12px/1.25 var(--k-font); text-shadow: var(--k-outline); }
+.rd-mark-d { color: #ffe9a8; font-weight: 900; }
+.rd-mark-arrow { display: none; position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.rd-mark-arrow::after { content: ''; position: absolute; left: 20px; top: -7px; border: 7px solid transparent; border-left: 11px solid var(--rd-team);
+  filter: drop-shadow(0 0 1px #000); }
+.rd-mark.edge .rd-mark-arrow { display: block; }
+@keyframes rd-ring { from { transform: scale(0.85); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+
+/* ---- the touch 無線 button (a PC holds Tab) */
+.rd-btn { display: none; }
+[data-input='touch'] .rd-btn { display: flex; position: absolute; right: calc(10px + env(safe-area-inset-right, 0px)); top: 42%;
+  min-width: 52px; height: 40px; padding: 0 10px; pointer-events: auto; font: 800 13px/1 var(--k-font); z-index: 13; }
+[data-input='touch'] .rd-cuts { bottom: auto; top: 22%; right: calc(70px + env(safe-area-inset-right, 0px)); transform-origin: 100% 0; }
+
+/* ---- the 出撃準備 screen's own 無線 button (touch; the HUD's sits under that screen), left of its ✕ */
+.prep-radio { display: none; }
+[data-input='touch'] .prep-head > .prep-radio { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; padding: 0 16px;
+  font: 800 14px/1 var(--k-font); touch-action: manipulation; }
+[data-input='touch'] .prep-head > .prep-radio + .k-x { margin-left: 8px; }
+
+/* ---- 設定: ボイス音量, ボイス, 無線の声 and BOTの無線を表示 */
+.set-voice-vol .set-k { white-space: nowrap; font-size: 12.5px; letter-spacing: -0.03em; }
+.set-voice .set-seg { display: flex; gap: 6px; grid-column: 2 / 4; flex-wrap: wrap; }
+.set-voice .k-btn { padding: 2px 14px; min-height: 0; }
+.set-radio-voices .k-btn { padding: 2px 10px; }
+.set-voice .k-btn.on { border-color: var(--k-gold, #e8c46a); color: #fff3c8; box-shadow: inset 0 0 0 1px var(--k-gold, #e8c46a); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-box, .rd-cut, .rd-cut.bump, .rd-cut.compact { animation: none; }
+  .rd-cut { transition: none; }
+  .rd-mark-pin::before { animation: none; opacity: 0.6; transform: scale(1.2); }
+}

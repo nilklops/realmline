@@ -1,0 +1,95 @@
+/* ---- M15 skill readability (ui/skillcard.ts, hud/skillname.ts) ----
+   The skill card, the battle HUD's selected-skill label, the per-slot names and the stronger selected slot.
+   Kept out of kit.css so the HUD work of other branches merges cleanly. */
+
+.sk-card { box-sizing: border-box; width: 300px; padding: 7px 10px 8px; font: 500 12px/1.45 var(--k-font); color: var(--k-text);
+  background: var(--k-panel-bg-solid, rgba(20, 16, 22, 0.96)); text-shadow: 0 1px 0 #000;
+  box-shadow: 0 0 0 1px #000, 0 0 0 2px var(--k-gold-dark, #8a6a32), 0 6px 18px rgba(0, 0, 0, 0.55); }
+.sk-card .sk-head { display: flex; align-items: center; gap: 6px; }
+.sk-card .sk-key { flex: none; min-width: 16px; padding: 0 3px; font: 800 11px/16px var(--k-font); text-align: center; color: #1a1206;
+  background: var(--k-gold, #e8c46a); border-radius: 2px; text-shadow: none; }
+.sk-card .sk-nm { font: 800 15px/1.25 var(--k-font); letter-spacing: 0.04em; color: var(--k-gold-light, #ffe9a8); text-shadow: var(--k-outline); }
+.sk-card .sk-kind { margin-left: auto; padding: 0 5px; font: 700 10px/16px var(--k-font); color: #d8cfbf; background: rgba(255, 255, 255, 0.08); border-radius: 2px; }
+.sk-card .sk-desc { margin: 3px 0 4px; font: 700 13px/1.4 var(--k-font); color: #fff; }
+.sk-card .sk-nums { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.sk-card .sk-n b, .sk-card .sk-row > b { margin-right: 4px; font-weight: 700; color: var(--k-text-dim, #b9ad98); }
+.sk-card .sk-n.pw { color: #8fd0ff; }
+.sk-card .sk-n.pow { color: #ffd8a0; }
+.sk-card .sk-n.su { color: var(--k-text-dim, #b9ad98); }
+.sk-card .sk-row { margin-top: 1px; }
+.sk-card .sk-st { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.sk-card .sk-stn { padding: 0 4px; font-weight: 800; color: #1a1206; background: #d6b4ff; border-radius: 2px; text-shadow: none; }
+.sk-card .st-stun .sk-stn, .sk-card .st-knockdown .sk-stn { background: #ffd34d; }
+.sk-card .st-chill .sk-stn, .sk-card .st-slow .sk-stn, .sk-card .st-snare .sk-stn { background: #8fd8ff; }
+.sk-card .st-burn .sk-stn { background: #ff9a5a; }
+.sk-card .st-poison .sk-stn { background: #9fdc6a; }
+.sk-card .st-poise .sk-stn, .sk-card .st-brace .sk-stn, .sk-card .st-rally .sk-stn,
+.sk-card .st-stealth .sk-stn, .sk-card .st-summon_resist .sk-stn, .sk-card .st-aegis .sk-stn, .sk-card .st-haste .sk-stn { background: #ffe9a8; }
+.sk-card .sk-stv { font-weight: 700; color: #fff; }
+.sk-card .sk-sth { flex-basis: 100%; font-size: 11px; color: var(--k-text-dim, #b9ad98); }
+.sk-card .sk-need { color: #bfe9ff; font-weight: 700; }
+.sk-card .sk-note { color: #ffd890; font-weight: 700; }
+.sk-card .sk-tg { font-size: 11px; color: var(--k-text-dim, #b9ad98); }
+.sk-card.compact { width: 280px; }
+
+/* the battle HUD's floating card (hover / long-press / a tap on the selected name): above the slot it belongs to */
+.sk-float { position: absolute; z-index: 40; pointer-events: none; display: none; }
+.sk-float.on { display: block; animation: sk-in 0.12s ease-out; }
+@keyframes sk-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* the selected skill's name above the bars: the key, the name, and the one-liner that fades out after a moment */
+.mh-skname { align-self: center; display: flex; flex-direction: column; align-items: center; max-width: 520px; margin-bottom: 2px;
+  pointer-events: auto; cursor: help; text-shadow: var(--k-outline); }
+.mh-skname:empty { display: none; }
+.mh-skname .skn-top { display: flex; align-items: center; gap: 6px; padding: 1px 10px 1px 4px; background: rgba(14, 12, 18, 0.62); border-radius: 3px; }
+.mh-skname .skn-key { min-width: 16px; padding: 0 3px; font: 800 12px/17px var(--k-font); text-align: center; color: #1a1206; background: #ffe28a;
+  border-radius: 2px; text-shadow: none; }
+.mh-skname .skn-nm { font: 800 18px/1.3 var(--k-font); letter-spacing: 0.06em; color: #ffe9a8; }
+.mh-skname .skn-why { font: 700 12px/1.3 var(--k-font); color: var(--k-bad, #ff6a5a); }
+.mh-skname .skn-why:empty { display: none; }
+.mh-skname .skn-desc { margin-top: 2px; padding: 0 8px; font: 700 13px/1.35 var(--k-font); color: #fff; background: rgba(14, 12, 18, 0.55);
+  border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; opacity: 0; }
+.mh-skname.pop .skn-top { animation: skn-pop 0.28s ease-out; }
+.mh-skname.pop .skn-desc { animation: skn-desc 3.2s ease-in forwards; }
+@keyframes skn-pop { from { transform: scale(1.25); filter: brightness(1.6); } to { transform: none; filter: none; } }
+@keyframes skn-desc { 0% { opacity: 0; } 6% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the selected slot: lifted, a thick gold ring and a marker over it */
+.mh-slots .k-slot.selected { transform: translateY(-5px); z-index: 2;
+  box-shadow: 0 0 0 3px #fff3c4, 0 0 0 5px #e0a830, 0 0 18px 6px rgba(255, 210, 110, 0.85); }
+.mh-slots .k-slot.selected::before { content: '▼'; position: absolute; left: 50%; top: -19px; z-index: 6; transform: translateX(-50%);
+  font: 800 13px/1 var(--k-font); color: #ffe28a; text-shadow: var(--k-outline); pointer-events: none; }
+.mh-slots .k-slot:not(.selected):not(.empty) > .k-ic { filter: brightness(0.82); }
+.mh-slots .k-slot.nopw:not(.selected) > .k-ic { filter: grayscale(0.85) brightness(0.5); }
+.mh-slots .k-slot.blocked:not(.selected) > .k-ic { filter: grayscale(1) brightness(0.42); }
+
+/* every slot's name under it (PC); the slot row grows to hold it */
+.mh-slots > .k-slot { margin-bottom: 15px; }
+.mh-slots > .k-slot > .snm { position: absolute; left: -2px; right: -2px; top: calc(100% + 2px); z-index: 5; overflow: hidden;
+  font: 700 10.5px/13px var(--k-font); text-align: center; white-space: nowrap; text-overflow: clip; color: #d8cfbf; text-shadow: var(--k-outline);
+  pointer-events: none; }
+.mh-slots > .k-slot.selected > .snm { color: #ffe9a8; top: calc(100% + 7px); }
+
+/* touch: the 2×4 grid has no room for names under the slots (the label and a long press tell them); the label is a
+   button that opens the selected skill's card */
+[data-input='touch'] .t-slots .mh-slots > .k-slot { margin-bottom: 0; }
+[data-input='touch'] .t-slots .mh-slots > .k-slot > .snm { display: none; }
+[data-input='touch'] .t-slots .mh-slots .k-slot.selected { transform: none; }
+[data-input='touch'] .t-slots .mh-slots .k-slot.selected::before { content: none; }
+[data-input='touch'] .mh-skname { margin-bottom: 4px; }
+[data-input='touch'] .mh-skname .skn-nm { font-size: 16px; }
+[data-input='touch'] .mh-skname .skn-top::after { content: 'ⓘ'; margin-left: 2px; font: 700 13px/1 var(--k-font); color: #d8cfbf; }
+[data-input='touch'] .sk-card.compact { width: 264px; padding: 6px 8px 7px; }
+
+/* the sortie prep picker: the one-liner under each pool name, the info box with the full card */
+.prep-skill .desc { display: block; margin-top: 1px; font-size: 11px; font-weight: 500; line-height: 1.3; color: #e6dccb; }
+.prep-skill.locked .desc { color: #7d7466; }
+.prep-info { margin-top: 10px; min-height: 64px; }
+/* the phone sheet's foot sits over the scrolled body: scroll the card clear of it */
+[data-input='touch'] .prep-info { scroll-margin-bottom: 76px; }
+.prep-info > .sk-card { width: 100%; }
+.prep-info > .prep-info-hint { padding: 8px 6px; font-size: 11px; color: var(--k-text-dim, #b9ad98); }
+
+/* the armory: the one-liner under each skill, the full card on hover / long press */
+.ar-skill .ar-desc { grid-column: 2 / -1; margin-top: -3px; font-size: 11px; line-height: 1.3; color: #e6dccb; }
+.ar-card { position: fixed; z-index: 60; pointer-events: none; }

@@ -1,0 +1,23 @@
+{
+  "batch": "b3-summons",
+  "family": "summons",
+  "anchor": "ART/spike/axe_strike.png",
+  "items": [
+    { "id": "cavalier", "group": "summons", "accent": "spectral cyan", "shape": "armoured warhorse head with a lance",
+      "subject": "the head of a spectral armoured warhorse in a crested steel chanfron, a long lance crossing diagonally behind it, spectral-cyan glow in its eyes and mane, cyan cube wisps" },
+    { "id": "siege_beast", "group": "summons", "accent": "burnt orange", "shape": "horned beast head with a ram plate",
+      "subject": "the head of a huge horned siege beast wearing a riveted battering-ram plate on its brow, burnt-orange glow from its nostrils, chunky stone cube debris" },
+    { "id": "war_spirit", "group": "summons", "accent": "violet", "shape": "floating hooded cowl with a sickle",
+      "subject": "an empty floating hooded cowl of tattered cloth with two glowing violet eyes inside and a curved spectral sickle beside it, small violet cube wisps" },
+    { "id": "transport", "group": "summons", "accent": "amber", "shape": "covered wagon with big wheels",
+      "subject": "a sturdy covered supply wagon with big spoked wooden wheels and an amber lantern hanging at its front, seen at a three-quarter view, small dust cubes at the wheels" },
+    { "id": "breach_beast", "group": "summons", "accent": "toxic green", "shape": "fanged maw biting through stone",
+      "subject": "a monstrous fanged maw with a toxic-green glowing throat biting through a cracked stone block, green cube debris bursting out" },
+    { "id": "sky_drake", "group": "summons", "accent": "sky blue", "shape": "drake head with spread wings",
+      "subject": "a fierce drake head with two leathery wings spread wide behind it, sky-blue wing membranes, small white cloud cubes" },
+    { "id": "ward_spirit", "group": "summons", "accent": "white-gold", "shape": "ornate lantern holding a winged wisp",
+      "subject": "a floating ornate bronze lantern holding a soft white-gold guardian wisp with two small wings of light, white-gold cube motes" },
+    { "id": "ward_eye", "group": "summons", "accent": "crimson", "shape": "giant eye in a carved stone ring",
+      "subject": "a single giant watchful eye set in a carved stone ring, its crimson iris glowing, small crimson cubes orbiting the ring" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "batch": "b2-emblems",
+  "family": "styles",
+  "anchor": "ART/spike/emblem_vanguard.png",
+  "items": [
+    { "id": "vanguard", "group": "styles", "accent": "crimson", "shape": "heraldic shield with crossed axes", "done": true },
+    { "id": "pyromancer", "group": "styles", "accent": "flame orange", "shape": "burning torch in a ring of embers", "done": true },
+
+    { "id": "guardian", "group": "styles", "accent": "sky blue", "shape": "round shield with a raised central boss",
+      "subject": "a heraldic emblem: a heavy round bronze-rimmed shield with a raised central boss and rivets, a sky-blue enamel face, small sky-blue cube studs around it" },
+    { "id": "frostbinder", "group": "styles", "accent": "icy cyan", "shape": "staff topped with a snowflake crystal",
+      "subject": "a heraldic emblem: an upright wooden staff topped with a large six-pointed snowflake crystal of icy cyan ice, small ice cubes orbiting the crystal" },
+    { "id": "stormcaller", "group": "styles", "accent": "electric yellow", "shape": "zig-zag lightning bolt inside a ring",
+      "subject": "a heraldic emblem: a bold zig-zag lightning bolt of electric yellow standing upright inside a dark iron ring, small yellow cube sparks around the ring" },
+    { "id": "ranger", "group": "styles", "accent": "forest green", "shape": "thick longbow and arrow over a large leaf crest",
+      "subject": "a bold heraldic emblem: a thick wooden longbow with one arrow laid diagonally across it, both in front of a large glowing forest-green leaf-shaped crest that fills most of the canvas, small bright green cube leaves around it" },
+    { "id": "infiltrator", "group": "styles", "accent": "deep violet", "shape": "dagger point-down through a crescent moon",
+      "subject": "a heraldic emblem: a slim dagger pointing down through a deep-violet crescent moon, small violet cube motes around the moon" },
+    { "id": "greatblade", "group": "styles", "accent": "pale silver", "shape": "huge greatsword point-down",
+      "subject": "a heraldic emblem: a huge two-handed greatsword standing point-down, its broad pale-silver blade filling the height, a wide crossguard, small silver cube sparks" },
+    { "id": "gunner", "group": "styles", "accent": "brass", "shape": "two crossed flintlock pistols over a round medallion",
+      "subject": "a bold heraldic emblem: two chunky ornate flintlock pistols crossed in an X in front of a large round brass medallion that fills most of the canvas, a bright muzzle flash and a puff of smoke at one barrel, small brass cube sparks" },
+    { "id": "arcanist", "group": "styles", "accent": "magenta", "shape": "open spellbook under a floating rune circle",
+      "subject": "a heraldic emblem: an open spellbook with a glowing magenta rune circle floating above its pages, small magenta cube motes rising from the book" },
+    { "id": "duelist", "group": "styles", "accent": "rose", "shape": "two slender rapiers crossed in an X",
+      "subject": "a heraldic emblem: two slender rapiers with swept hilts crossed in an X, a rose-coloured ribbon tied where they cross, small rose cube petals around them" },
+    { "id": "siegebreaker", "group": "styles", "accent": "copper", "shape": "armoured gauntlet fist smashing a stone wall",
+      "subject": "a heraldic emblem: a massive armoured copper gauntlet fist punching through a cracked stone wall block, chunky stone cubes bursting out around the knuckles" }
+  ]
+}
